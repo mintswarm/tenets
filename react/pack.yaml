@@ -1,0 +1,14 @@
+id: "react"
+name: "React"
+description: "React function components and hooks, in TypeScript or JavaScript, linted by eslint-plugin-react and eslint-plugin-react-hooks."
+applies:
+  kind: ["design", "plan", "code", "test"]
+  system: { lang: ["ts", "js"], framework: ["react"] }
+  paths: ["**/*.tsx", "**/*.jsx"]
+tools:
+  - id: "eslint"
+    package: { npm: "eslint" }
+    with: [{ npm: "eslint-plugin-react" }, { npm: "eslint-plugin-react-hooks" }, { npm: "@microsoft/eslint-formatter-sarif" }]
+    minimum: "9"
+gates:
+  - { id: "lint", run: "eslint . --format @microsoft/eslint-formatter-sarif", output: "sarif", uses: ["eslint"] }

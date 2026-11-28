@@ -24,6 +24,19 @@ packs:
   - `internal`: no promise; the pack may change or go at any time. Another repository importing it gives a `reason` on the import entry, as for lowering a strength.
 - **A repository's own packs** are imported with `from: self`, read at the job's base commit; the manifest gives their path, and intent doesn't apply.
 
+## Conventions
+
+A repository may keep its own instruction documents (`AGENTS.md`, `CONTRIBUTING.md`, `docs/conventions/`…) next to the tenets it imports. Its settings then name them and say which side wins where they disagree:
+
+```yaml
+tenets:
+  conventions:
+    paths: ["AGENTS.md", "docs/conventions/**"]
+    precedence: "tenets"        # or "conventions"; required, no default
+```
+
+The order an agent follows is strict: the repository's tenet overrides, then the winner, then the other, then memories. The runner renders it into every stage's instructions. A stage never chooses between them: it follows the winner and reports each conflict it finds, so the owner can fix one side later.
+
 ## Layout
 
 A pack's directory, wherever the manifest puts it:
@@ -45,7 +58,8 @@ A pack's directory, wherever the manifest puts it:
 | `applies` | defaults for every tenet in the pack, on the three axes (see below) |
 | `parameters` | the repository's choices the pack depends on (see [Parameters](#parameters)) |
 | `context` | lines rendered once, ahead of the pack's tenets, telling agents the repository's choices; they may use `{{ name }}` |
-| `gates` | commands whose SARIF output checks refer to |
+| `tools` | the tools the pack's gates and tenets need (see [Tools](#tools)) |
+| `gates` | deterministic commands whose output checks interpret; each names the `tools` it `uses` |
 
 ## Parameters
 
@@ -73,7 +87,36 @@ parameters:
 - A repository that sets a value for a derivable parameter in its pack reference fails the pack check. The file is the single source.
 - The runner resolves parameters from the trusted tree at the job's base commit and records the values in the output's pin record. The plane's check resolves them the same way.
 
+## Tools
 
+A pack declares the tools it needs, so the runner can probe for them before a job starts, scaffolding knows what to install, and a skipped tenet whose tool nothing else needs doesn't have to be installed.
+
+```yaml
+tools:
+  - { id: "typescript", package: { npm: "typescript" } }
+  - id: "eslint"
+    package: { npm: "eslint" }
+    with: [{ npm: "typescript-eslint" }, { npm: "@microsoft/eslint-formatter-sarif" }]
+    minimum: "9"
+  - id: "formatter"                   # a role that interchangeable tools fill
+    choices:
+      prettier: { package: { npm: "prettier" } }
+      biome: { package: { npm: "@biomejs/biome" } }
+gates:
+  - { id: "lint", run: "eslint . --format @microsoft/eslint-formatter-sarif", output: "sarif", uses: ["eslint"] }
+  - { id: "format", run: { prettier: "prettier --check .", biome: "biome format ." }, output: "text", uses: ["formatter"] }
+```
+
+- A tool's `package` says how it is installed and found: an `npm` or `cargo` package, a `rustup` component, or a `binary` on `PATH`. `with` lists companion packages (plugins, presets, report formatters).
+- **Versions are the repository's**, read from its lockfile or manifest. A pack may state a `minimum` where a tenet relies on a feature.
+- **A role** (`choices`) is a slot that interchangeable tools fill. The choice in use is the one whose package the repository depends on or has installed; exactly one must be. A gate that uses a role gives one command per choice.
+- A gate names the tools it runs (`uses`), and tenets reach tools only through their check's gate.
+
+## Generic tenets and their checks
+
+A tenet that holds whatever the language (DRY, for one) is written once, in a language-neutral pack such as `engineering`, without a check. The tools that can check it differ by language, and many languages have none, so each language pack that can check it **refines** it with a tenet of its own that carries the check: `typescript/no-copy-paste` refines `engineering/dry` through jscpd. The generic tenet states the rule and its exceptions once; the refinements add the threshold and the tool.
+
+## A tenet: `tenets/<slug>.md`
 
 YAML front matter, then Markdown sections.
 
@@ -83,7 +126,7 @@ statement: "One line, imperative."       # what gets injected; may use {{ parame
 strength: "must"                         # must | should | may
 applies:                                 # narrows the pack's defaults; an axis left out keeps them
   kind: ["code"]                         # design, plan, decomposition, code, test, docs, pr
-  system: { lang: ["rust"] }
+  system: { lang: ["rust"] }                # dimensions: lang, tier, runtime, framework, engine…
   paths: ["**/*.rs"]
 refines: "@mintswarm/tenets:<pack>/<slug>"   # optional: a more general tenet this one makes concrete
 check:                                   # optional

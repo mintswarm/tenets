@@ -1,4 +1,7 @@
 # An example of the tenets section of a repository's mintswarm settings; validated against settings.schema.yaml.
+conventions:
+  paths: ["AGENTS.md", "docs/conventions/**"]
+  precedence: "tenets"
 sources:
   - pack: "@mintswarm/tenets:rust"
     from: "git+https://github.com/mintswarm/tenets"
