@@ -1,0 +1,57 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "https://github.com/mintswarm/tenets/schemas/settings.schema.yaml"
+title: "Principle settings"
+description: >
+  The principles section of a repository's mintswarm settings (on its work branch): which packs it uses,
+  pinned how, and its overrides. Kept here while the format moves; mintswarm's crates/config takes it over later.
+  Rules that need the pack itself (an override that lowers the declared strength needs a reason; a derivable
+  parameter can't be set) are the principles check's, not this schema's.
+type: object
+additionalProperties: false
+properties:
+  sources:
+    type: array
+    items: { $ref: "#/$defs/source" }
+$defs:
+  source:
+    type: object
+    additionalProperties: false
+    required: [pack, from]
+    properties:
+      pack:
+        description: "@<org>/<repo>:<pack>"
+        type: string
+        pattern: "^@[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9._-]*:[a-z][a-z0-9-]*$"
+      from:
+        description: "https://…, git+https://…, git+ssh://… for external packs; repo:<path> for local ones."
+        type: string
+        pattern: "^(https://|git\\+https://|git\\+ssh://|repo:)"
+      tag: { type: string, minLength: 1 }
+      hash: { type: string, pattern: "^(sha256:[0-9a-f]{64}|[0-9a-f]{40}|[0-9a-f]{64})$" }
+      enabled: { type: boolean, default: true }
+      bias: { type: number, minimum: 0, maximum: 1 }
+      parameters:
+        description: "Values for parameters the repository records nowhere else."
+        type: object
+        propertyNames: { pattern: "^[a-z][a-z0-9_]*$" }
+        additionalProperties: { type: [string, integer, boolean] }
+      principles:
+        description: "Overrides, keyed by the principle's slug within the pack."
+        type: object
+        propertyNames: { pattern: "^[a-z][a-z0-9-]*$" }
+        additionalProperties: { $ref: "#/$defs/override" }
+    allOf:
+      - if: { properties: { from: { pattern: "^repo:" } } }
+        then: { not: { anyOf: [{ required: [tag] }, { required: [hash] }] } }
+        else: { oneOf: [{ required: [tag] }, { required: [hash] }] }
+  override:
+    type: object
+    additionalProperties: false
+    minProperties: 1
+    properties:
+      strength: { enum: [must, should, may] }
+      skip: { const: true }
+      reason: { type: string, minLength: 1 }
+    allOf:
+      - if: { required: [skip] }
+        then: { required: [reason], not: { required: [strength] } }

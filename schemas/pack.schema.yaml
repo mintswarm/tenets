@@ -1,0 +1,64 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "https://github.com/mintswarm/tenets/schemas/pack.schema.yaml"
+title: "Pack manifest"
+description: "<pack>/pack.yaml."
+type: object
+additionalProperties: false
+required: [id, name]
+properties:
+  id:
+    description: "The pack's name, equal to its directory."
+    $ref: "principle.schema.yaml#/$defs/slug"
+  name: { type: string, minLength: 1 }
+  description: { type: string }
+  applies:
+    description: "Defaults for every principle in the pack."
+    $ref: "principle.schema.yaml#/$defs/applies"
+  parameters:
+    type: array
+    items: { $ref: "#/$defs/parameter" }
+  context:
+    description: "Lines rendered once ahead of the pack's principles; may use {{ parameter }}."
+    type: array
+    items: { type: string, minLength: 1, pattern: "^[^\\n]+$" }
+  gates:
+    description: "Deterministic commands the pack's checks interpret. Whether a gate runs is the repository's gate configuration."
+    type: array
+    items: { $ref: "#/$defs/gate" }
+$defs:
+  parameter:
+    type: object
+    additionalProperties: false
+    required: [name, type]
+    properties:
+      name: { type: string, pattern: "^[a-z][a-z0-9_]*$" }
+      type: { enum: [string, integer, boolean] }
+      description: { type: string }
+      choices:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items: { type: [string, integer] }
+      derive:
+        description: "Ordered sources in the repository; the first that exists and has the key gives the value."
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [file, format, key]
+          properties:
+            file: { type: string, minLength: 1 }
+            format: { enum: [toml, yaml, json, ini] }
+            key: { type: string, minLength: 1, description: "Dot-separated key path." }
+      default:
+        description: "The value when nothing is derived or set; for a tool setting, the tool's own default."
+        type: [string, integer, boolean]
+  gate:
+    type: object
+    additionalProperties: false
+    required: [id, run, output]
+    properties:
+      id: { $ref: "principle.schema.yaml#/$defs/slug" }
+      run: { type: string, minLength: 1 }
+      output: { enum: [sarif, text] }
