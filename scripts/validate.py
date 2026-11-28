@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate every pack in the repository against the schemas.
 
-    uv run --with jsonschema --with pyyaml scripts/validate.py
+    uv run --with jsonschema==4.23.0 --with pyyaml==6.0.2 scripts/validate.py
 
 Checks each <pack>/pack.yaml against schemas/pack.schema.yaml and each
 <pack>/principles/<slug>.md front matter against schemas/principle.schema.yaml,
@@ -9,7 +9,8 @@ then what a schema can't say: a principle's id names its pack and file, its
 check names a gate of the pack, every {{ parameter }} it uses is declared, and
 its body has the Rationale, Compliant and Contradicting sections. The example
 settings in schemas/examples/ are checked against schemas/settings.schema.yaml.
-Exit 0 when everything holds, 1 with one line per problem otherwise.
+Exit 0 when everything holds, 1 with one line per problem otherwise. CI runs it
+on every pull request and push to master (.github/workflows/validate.yml).
 """
 import re
 import sys
