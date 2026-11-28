@@ -1,0 +1,34 @@
+id: "rust"
+name: "Rust"
+description: "Rust in one Cargo workspace at the repository root, formatted by rustfmt, linted by clippy and tested by cargo test."
+applies:
+  kind: ["design", "plan", "code", "test"]
+  system: { lang: ["rust"] }
+  paths: ["**/*.rs", "**/Cargo.toml", "Cargo.lock", "rustfmt.toml", ".rustfmt.toml", ".cargo/config.toml"]
+parameters:
+  - name: "max_width"
+    type: "integer"
+    derive:
+      - { file: "rustfmt.toml", format: "toml", key: "max_width" }
+      - { file: ".rustfmt.toml", format: "toml", key: "max_width" }
+    default: 100
+  - name: "unsafe_code"
+    type: "string"
+    choices: ["forbid", "deny", "warn", "allow"]
+    derive:
+      - { file: "Cargo.toml", format: "toml", key: "workspace.lints.rust.unsafe_code" }
+    default: "allow"
+  - name: "target_dir"
+    type: "string"
+    derive:
+      - { file: ".cargo/config.toml", format: "toml", key: "build.target-dir" }
+    default: "target"
+context:
+  - "rustfmt wraps lines at {{ max_width }} columns."
+  - "The workspace lints unsafe code at {{ unsafe_code }}."
+  - "Cargo writes build output to {{ target_dir }}; it is never committed."
+gates:
+  - { id: "rustfmt", run: "cargo fmt --all --check", output: "text" }
+  - { id: "clippy", run: "cargo clippy --workspace --all-targets --message-format=json -- -D warnings | clippy-sarif", output: "sarif" }
+  - { id: "tests", run: "cargo test --workspace", output: "text" }
+  - { id: "workspace", run: "checks/workspace.sh", output: "sarif" }
