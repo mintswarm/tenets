@@ -1,5 +1,11 @@
 # Pack format (draft)
 
+The schemas in [`schemas/`](schemas/) define it, as JSON Schema (2020-12) written in YAML: `pack.schema.yaml`, `principle.schema.yaml` for the front matter, and `settings.schema.yaml` for the principles section of a repository's mintswarm settings. `scripts/validate.py` checks every pack against them, plus what a schema can't say (ids match their paths, checks name declared gates, parameters are declared, the required sections are present):
+
+```sh
+uv run --with jsonschema --with pyyaml scripts/validate.py
+```
+
 ## Layout
 
 ```
@@ -25,7 +31,9 @@
 
 A pack states what its language, framework or tools dictate. Choices that belong to the repository (formatting preferences, case style, layout, build system, where build output goes) are not principles. A pack takes them as parameters, so agents are told them and checks can use them. A framework pack can still dictate style when its tool does: a pack for black states black's formatting, because black leaves no choice.
 
-A pack's strengths are set for everyone who uses it: `must` only where the language, the framework or its tools leave no choice, or where breaking the principle breaks other people's code; `should` for best practice. A repository can override a principle's strength in its own settings, either way, or mark it `skip`. The check compares each override with the strength the principle declares in the locked pack version: lowering a strength, and skipping, need a reason recorded with the override. A skipped principle is not applied at all: it is not rendered to any stage, as an instruction or as a lens, and its check does not run. A gate whose checks all belong to skipped principles is not run; a gate shared with principles still in effect runs, and the skipped principles' rule ids are dropped from its findings. Choices of the repository's own belong in its local principles.
+A pack's strengths are set for everyone who uses it: `must` only where the language, the framework or its tools leave no choice, or where breaking the principle breaks other people's code; `should` for best practice. A repository can override a principle's strength in its own settings, either way, or mark it `skip`. The check compares each override with the strength the principle declares in the locked pack version: lowering a strength, and skipping, need a reason recorded with the override. A skipped principle is not applied at all: it is not rendered to any stage, as an instruction or as a lens, and nothing is spent interpreting its check's results.
+
+Gates and principles are separate. A gate is deterministic code; whether it runs is the repository's gate configuration, not any principle's. A principle's check interprets a gate's results: it names the gate and the SARIF rule ids that are about it. Skipping a principle drops its rule ids from what is interpreted, reported and judged. Choices of the repository's own belong in its local principles.
 
 A parameter's value comes from the repository whenever the repository already records it, so it is never maintained in two places:
 

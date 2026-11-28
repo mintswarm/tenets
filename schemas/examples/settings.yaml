@@ -1,0 +1,15 @@
+# An example of the principles section of a repository's mintswarm settings; validated against settings.schema.yaml.
+sources:
+  - pack: "@mintswarm/tenets:rust"
+    from: "git+https://github.com/mintswarm/tenets"
+    tag: "rust/v0.1.0"
+    bias: 0.8
+    principles:
+      no-unwrap-outside-tests: { strength: "must" }
+      public-items-documented: { strength: "may", reason: "Internal crates; the API is documented in the design." }
+      api-guidelines: { skip: true, reason: "Generated bindings; names follow the C API." }
+  - pack: "@acme/automotive:misra-c"
+    from: "git+ssh://git.acme.internal/principles.git"
+    hash: "0123456789abcdef0123456789abcdef01234567"
+  - pack: "@mintswarm/mintswarm:local"
+    from: "repo:.mintswarm/principles/"
