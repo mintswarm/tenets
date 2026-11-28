@@ -1,6 +1,6 @@
 # Pack format (draft)
 
-The schemas in [`schemas/`](schemas/) define it, as JSON Schema (2020-12) written in YAML: `pack.schema.yaml`, `principle.schema.yaml` for the front matter, and `settings.schema.yaml` for the principles section of a repository's mintswarm settings. `scripts/validate.py` checks every pack against them, plus what a schema can't say (ids match their paths, checks name declared gates, parameters are declared, the required sections are present):
+The schemas in [`schemas/`](schemas/) define it, as JSON Schema (2020-12) written in YAML: `pack.schema.yaml`, `tenet.schema.yaml` for the front matter, and `settings.schema.yaml` for the tenets section of a repository's mintswarm settings. `scripts/validate.py` checks every pack against them, plus what a schema can't say (ids match their paths, checks name declared gates, parameters are declared, the required sections are present):
 
 ```sh
 uv run --with jsonschema==4.23.0 --with pyyaml==6.0.2 scripts/validate.py
@@ -11,8 +11,8 @@ uv run --with jsonschema==4.23.0 --with pyyaml==6.0.2 scripts/validate.py
 ```
 <pack>/
   pack.yaml               # the manifest
-  principles/<slug>.md    # one principle per file
-  checks/                 # scripts the principles' checks run, if any
+  tenets/<slug>.md    # one tenet per file
+  checks/                 # scripts the tenets' checks run, if any
 ```
 
 ## `pack.yaml`
@@ -22,18 +22,18 @@ uv run --with jsonschema==4.23.0 --with pyyaml==6.0.2 scripts/validate.py
 | `id` | the pack's name, equal to the directory name |
 | `name` | display name |
 | `description` | one paragraph |
-| `applies` | defaults for every principle in the pack, on the three axes (see below) |
+| `applies` | defaults for every tenet in the pack, on the three axes (see below) |
 | `parameters` | the repository's choices the pack depends on (see [Parameters](#parameters)) |
-| `context` | lines rendered once, ahead of the pack's principles, telling agents the repository's choices; they may use `{{ name }}` |
+| `context` | lines rendered once, ahead of the pack's tenets, telling agents the repository's choices; they may use `{{ name }}` |
 | `gates` | commands whose SARIF output checks refer to |
 
 ## Parameters
 
-A pack states what its language, framework or tools dictate. Choices that belong to the repository (formatting preferences, case style, layout, build system, where build output goes) are not principles. A pack takes them as parameters, so agents are told them and checks can use them. A framework pack can still dictate style when its tool does: a pack for black states black's formatting, because black leaves no choice.
+A pack states what its language, framework or tools dictate. Choices that belong to the repository (formatting preferences, case style, layout, build system, where build output goes) are not tenets. A pack takes them as parameters, so agents are told them and checks can use them. A framework pack can still dictate style when its tool does: a pack for black states black's formatting, because black leaves no choice.
 
-A pack's strengths are set for everyone who uses it: `must` only where the language, the framework or its tools leave no choice, or where breaking the principle breaks other people's code; `should` for best practice. A repository can override a principle's strength in its own settings, either way, or mark it `skip`. The check compares each override with the strength the principle declares in the locked pack version: lowering a strength, and skipping, need a reason recorded with the override. A skipped principle is not applied at all: it is not rendered to any stage, as an instruction or as a lens, and nothing is spent interpreting its check's results.
+A pack's strengths are set for everyone who uses it: `must` only where the language, the framework or its tools leave no choice, or where breaking the tenet breaks other people's code; `should` for best practice. A repository can override a tenet's strength in its own settings, either way, or mark it `skip`. The check compares each override with the strength the tenet declares in the locked pack version: lowering a strength, and skipping, need a reason recorded with the override. A skipped tenet is not applied at all: it is not rendered to any stage, as an instruction or as a lens, and nothing is spent interpreting its check's results.
 
-Gates and principles are separate. A gate is deterministic code; whether it runs is the repository's gate configuration, not any principle's. A principle's check interprets a gate's results: it names the gate and the SARIF rule ids that are about it. Skipping a principle drops its rule ids from what is interpreted, reported and judged. Choices of the repository's own belong in its local principles.
+Gates and tenets are separate. A gate is deterministic code; whether it runs is the repository's gate configuration, not any tenet's. A tenet's check interprets a gate's results: it names the gate and the SARIF rule ids that are about it. Skipping a tenet drops its rule ids from what is interpreted, reported and judged. Choices of the repository's own belong in its local tenets.
 
 A parameter's value comes from the repository whenever the repository already records it, so it is never maintained in two places:
 
@@ -65,10 +65,10 @@ applies:                                 # narrows the pack's defaults; an axis 
   kind: ["code"]                         # design, plan, decomposition, code, test, docs, pr
   system: { lang: ["rust"] }
   paths: ["**/*.rs"]
-refines: "@mintswarm/tenets:<pack>/<slug>"   # optional: a more general principle this one makes concrete
+refines: "@mintswarm/tenets:<pack>/<slug>"   # optional: a more general tenet this one makes concrete
 check:                                   # optional
   gate: "clippy"                         # a gate of the pack
-  rules: ["clippy::unwrap_used"]         # SARIF ruleIds that map to this principle
+  rules: ["clippy::unwrap_used"]         # SARIF ruleIds that map to this tenet
 ```
 
 Sections, in this order:
@@ -76,4 +76,4 @@ Sections, in this order:
 - `## Rationale`: why it holds.
 - `## Implications`: what following it costs or requires.
 - `## Exceptions`: cases it doesn't cover. Omitted when there are none.
-- `## Compliant` and `## Contradicting`: facts. Each is a list item, with an optional fenced example underneath. A fenced example's info string is its language, then `path=<path>` when the path matters. When the principle has a check, the check must flag every contradicting example and pass every compliant one.
+- `## Compliant` and `## Contradicting`: facts. Each is a list item, with an optional fenced example underneath. A fenced example's info string is its language, then `path=<path>` when the path matters. When the tenet has a check, the check must flag every contradicting example and pass every compliant one.

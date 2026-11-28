@@ -1,11 +1,11 @@
 $schema: "https://json-schema.org/draft/2020-12/schema"
 $id: "https://github.com/mintswarm/tenets/schemas/settings.schema.yaml"
-title: "Principle settings"
+title: "Tenet settings"
 description: >
-  The principles section of a repository's mintswarm settings (on its work branch): which packs it uses,
+  The tenets section of a repository's mintswarm settings (on its work branch): which packs it uses,
   pinned how, and its overrides. Kept here while the format moves; mintswarm's crates/config takes it over later.
   Rules that need the pack itself (an override that lowers the declared strength needs a reason; a derivable
-  parameter can't be set) are the principles check's, not this schema's.
+  parameter can't be set) are the tenets check's, not this schema's.
 type: object
 additionalProperties: false
 properties:
@@ -35,8 +35,8 @@ $defs:
         type: object
         propertyNames: { pattern: "^[a-z][a-z0-9_]*$" }
         additionalProperties: { type: [string, integer, boolean] }
-      principles:
-        description: "Overrides, keyed by the principle's slug within the pack."
+      tenets:
+        description: "Overrides, keyed by the tenet's slug within the pack."
         type: object
         propertyNames: { pattern: "^[a-z][a-z0-9-]*$" }
         additionalProperties: { $ref: "#/$defs/override" }

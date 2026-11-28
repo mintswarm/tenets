@@ -4,8 +4,8 @@
     uv run --with jsonschema==4.23.0 --with pyyaml==6.0.2 scripts/validate.py
 
 Checks each <pack>/pack.yaml against schemas/pack.schema.yaml and each
-<pack>/principles/<slug>.md front matter against schemas/principle.schema.yaml,
-then what a schema can't say: a principle's id names its pack and file, its
+<pack>/tenets/<slug>.md front matter against schemas/tenet.schema.yaml,
+then what a schema can't say: a tenet's id names its pack and file, its
 check names a gate of the pack, every {{ parameter }} it uses is declared, and
 its body has the Rationale, Compliant and Contradicting sections. The example
 settings in schemas/examples/ are checked against schemas/settings.schema.yaml.
@@ -70,13 +70,13 @@ def main():
             for name in PARAM.findall(line):
                 if name not in params:
                     problems.append(f"{rel}: context uses undeclared parameter {name!r}")
-        for path in sorted((pack_dir / "principles").glob("*.md")):
+        for path in sorted((pack_dir / "tenets").glob("*.md")):
             prel = path.relative_to(ROOT)
             meta, body = front_matter(path.read_text(encoding="utf-8"))
             if meta is None:
                 problems.append(f"{prel}: no YAML front matter between --- lines")
                 continue
-            problems += schema_errors(v["principle.schema.yaml"], meta, prel)
+            problems += schema_errors(v["tenet.schema.yaml"], meta, prel)
             want = f"{REPO_ID}:{pack_dir.name}/{path.stem}"
             if meta.get("id") != want:
                 problems.append(f"{prel}: id {meta.get('id')!r} should be {want!r}")
