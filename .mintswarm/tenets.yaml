@@ -2,4 +2,8 @@
 # them imports them in the tenets section of its own .mintswarm/config.yaml.
 namespace: "@mintswarm/tenets"
 packs:
+  engineering: { path: "engineering", intent: "public" }
+  npm: { path: "npm", intent: "public" }
+  react: { path: "react", intent: "public" }
   rust: { path: "rust", intent: "public" }
+  typescript: { path: "typescript", intent: "public" }

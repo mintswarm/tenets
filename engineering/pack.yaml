@@ -1,0 +1,5 @@
+id: "engineering"
+name: "Engineering"
+description: "Language-neutral engineering practice: how knowledge is represented in code, plans and designs, whatever the language. Checks belong to the language packs that refine these tenets."
+applies:
+  kind: ["design", "plan", "code", "test"]

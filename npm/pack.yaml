@@ -1,0 +1,16 @@
+id: "npm"
+name: "npm packages"
+description: "The npm package ecosystem, whichever package manager drives it (npm, pnpm, yarn): package.json, lockfiles, dependencies and scripts."
+applies:
+  kind: ["plan", "code"]
+  system: { lang: ["ts", "js"] }
+  paths: ["**/package.json", "**/package-lock.json", "**/pnpm-lock.yaml", "**/pnpm-workspace.yaml", "**/yarn.lock", "**/.npmrc"]
+parameters:
+  - name: "package_manager"
+    type: "string"
+    description: "The package manager and its version, as package.json's packageManager field declares it."
+    derive:
+      - { file: "package.json", format: "json", key: "packageManager" }
+    default: "npm"
+context:
+  - "Packages are managed by {{ package_manager }}."

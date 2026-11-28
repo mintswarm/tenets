@@ -1,0 +1,44 @@
+id: "typescript"
+name: "TypeScript"
+description: "The TypeScript language and its compiler, type-checked by tsc and linted with type information by typescript-eslint."
+applies:
+  kind: ["design", "plan", "code", "test"]
+  system: { lang: ["ts"] }
+  paths: ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts", "**/tsconfig*.json"]
+parameters:
+  - name: "max_width"
+    type: "integer"
+    description: "The line width the formatter wraps at."
+    derive:
+      - { file: ".prettierrc", format: "json", key: "printWidth" }
+      - { file: ".prettierrc.json", format: "json", key: "printWidth" }
+      - { file: "biome.json", format: "json", key: "formatter.lineWidth" }
+    default: 80
+  - name: "min_tokens"
+    type: "integer"
+    description: "The shortest copied block, in tokens, that the copy-paste detector reports."
+    derive:
+      - { file: ".jscpd.json", format: "json", key: "minTokens" }
+    default: 50
+context:
+  - "The formatter wraps lines at {{ max_width }} columns."
+  - "The copy-paste detector reports copied blocks of {{ min_tokens }} tokens or more."
+tools:
+  - { id: "typescript", package: { npm: "typescript" } }
+  - id: "eslint"
+    package: { npm: "eslint" }
+    with: [{ npm: "typescript-eslint" }, { npm: "@eslint/js" }, { npm: "@microsoft/eslint-formatter-sarif" }]
+    minimum: "9"
+  - id: "formatter"
+    choices:
+      prettier: { package: { npm: "prettier" } }
+      biome: { package: { npm: "@biomejs/biome" } }
+  - { id: "jscpd", package: { npm: "jscpd" } }
+gates:
+  - { id: "typecheck", run: "tsc --noEmit", output: "text", uses: ["typescript"] }
+  - { id: "lint", run: "eslint . --format @microsoft/eslint-formatter-sarif", output: "sarif", uses: ["eslint"] }
+  - id: "format"
+    run: { prettier: "prettier --check .", biome: "biome format ." }
+    output: "text"
+    uses: ["formatter"]
+  - { id: "copy-paste", run: "jscpd --reporters sarif --output \"${TMPDIR:-/tmp}/jscpd\" .", output: "sarif", uses: ["jscpd"] }

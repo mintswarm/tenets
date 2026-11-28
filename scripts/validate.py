@@ -80,7 +80,30 @@ def check_pack(v, root, namespace, name, pack_dir):
     problems += schema_errors(v["pack.schema.yaml"], pack, rel)
     if pack.get("id") != name:
         problems.append(f"{rel}: id {pack.get('id')!r} is not its key in {MANIFEST}, {name!r}")
-    gates = {g.get("id") for g in pack.get("gates", [])}
+    tools = {}
+    for tool in pack.get("tools", []):
+        if tool.get("id") in tools:
+            problems.append(f"{rel}: tool {tool.get('id')!r} is declared twice")
+        tools[tool.get("id")] = tool
+    gates = set()
+    for gate in pack.get("gates", []):
+        gid = gate.get("id")
+        if gid in gates:
+            problems.append(f"{rel}: gate {gid!r} is declared twice")
+        gates.add(gid)
+        uses = gate.get("uses", [])
+        for used in uses:
+            if used not in tools:
+                problems.append(f"{rel}: gate {gid!r} uses tool {used!r}, which the pack does not declare")
+        run = gate.get("run")
+        if isinstance(run, dict):
+            roles = [tools[u] for u in uses if u in tools and "choices" in tools[u]]
+            if len(roles) != 1:
+                problems.append(f"{rel}: gate {gid!r} has a command per choice, so it uses exactly one role")
+            elif set(run) != set(roles[0]["choices"]):
+                problems.append(
+                    f"{rel}: gate {gid!r} has commands for {sorted(run)}, but its role has the choices {sorted(roles[0]['choices'])}"
+                )
     params = {p.get("name") for p in pack.get("parameters", [])}
     for line in pack.get("context", []):
         for param in PARAM.findall(line):

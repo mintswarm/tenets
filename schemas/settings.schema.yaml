@@ -10,6 +10,22 @@ description: >
 type: object
 additionalProperties: false
 properties:
+  conventions:
+    description: >
+      The repository's own instruction documents, and which wins where they and a tenet disagree. The order an
+      agent follows is: the overrides here, then the winner, then the other, then memories. A stage follows the
+      winner and reports each conflict it finds.
+    type: object
+    additionalProperties: false
+    required: [paths, precedence]
+    properties:
+      paths:
+        description: "Globs over the repository's instruction documents (AGENTS.md, CONTRIBUTING.md, docs/conventions/**…)."
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items: { type: string, minLength: 1 }
+      precedence: { enum: [tenets, conventions] }
   sources:
     type: array
     items: { $ref: "#/$defs/source" }

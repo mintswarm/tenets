@@ -53,7 +53,7 @@ $defs:
         uniqueItems: true
         items: { enum: [design, plan, decomposition, code, test, docs, pr] }
       system:
-        description: "Named target-system dimensions (lang, tier, runtime, engine…), each a list of values. Matching rules are open."
+        description: "Named target-system dimensions (lang, tier, runtime, framework, engine…), each a list of values. Matching rules are open."
         type: object
         minProperties: 1
         propertyNames: { pattern: "^[a-z][a-z0-9_]*$" }

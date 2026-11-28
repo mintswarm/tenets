@@ -27,8 +27,12 @@ context:
   - "rustfmt wraps lines at {{ max_width }} columns."
   - "The workspace lints unsafe code at {{ unsafe_code }}."
   - "Cargo writes build output to {{ target_dir }}; it is never committed."
+tools:
+  - { id: "rustfmt", package: { rustup: "rustfmt" } }
+  - { id: "clippy", package: { rustup: "clippy" }, with: [{ cargo: "clippy-sarif" }] }
+  - { id: "cargo", package: { binary: "cargo" } }
 gates:
-  - { id: "rustfmt", run: "cargo fmt --all --check", output: "text" }
-  - { id: "clippy", run: "cargo clippy --workspace --all-targets --message-format=json -- -D warnings | clippy-sarif", output: "sarif" }
-  - { id: "tests", run: "cargo test --workspace", output: "text" }
-  - { id: "workspace", run: "checks/workspace.sh", output: "sarif" }
+  - { id: "rustfmt", run: "cargo fmt --all --check", output: "text", uses: ["rustfmt"] }
+  - { id: "clippy", run: "cargo clippy --workspace --all-targets --message-format=json -- -D warnings | clippy-sarif", output: "sarif", uses: ["clippy"] }
+  - { id: "tests", run: "cargo test --workspace", output: "text", uses: ["cargo"] }
+  - { id: "workspace", run: "checks/workspace.sh", output: "sarif", uses: ["cargo"] }
