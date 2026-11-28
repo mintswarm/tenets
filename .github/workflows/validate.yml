@@ -1,4 +1,6 @@
-# Validates every pack against the schemas in schemas/ (scripts/validate.py).
+# Validates the packs this repository exports with mintswarm's own validator, mintswarm-tenets,
+# built from a pinned mintswarm commit. A change to the tenet format starts in mintswarm; the PR
+# here that adapts the packs to it moves MINTSWARM_REV in the same change.
 name: validate
 
 on:
@@ -9,20 +11,33 @@ on:
 permissions:
   contents: read
 
+env:
+  MINTSWARM_REV: 29ca13a88526ec0d60470cd8d3fb206ad5ccc8a4
+
 jobs:
   validate:
     name: validate
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Install mintswarm-tenets
+        shell: bash
+        run: |
+          set -euo pipefail
+          # cargo install doesn't read the source's rust-toolchain.toml, so take the toolchain
+          # mintswarm pins at that commit rather than whatever this runner defaults to.
+          channel="$(curl -fsSL "https://raw.githubusercontent.com/mintswarm/mintswarm/$MINTSWARM_REV/rust-toolchain.toml" \
+            | sed -n 's/^channel *= *"\(.*\)"$/\1/p')"
+          test -n "$channel"
+          rustup toolchain install "$channel" --profile minimal
+          cargo "+$channel" install --quiet --locked \
+            --git https://github.com/mintswarm/mintswarm --rev "$MINTSWARM_REV" \
+            --root "$RUNNER_TEMP/mintswarm" mintswarm-tenets
       - name: Validate the packs
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install --quiet --disable-pip-version-check \
-            "jsonschema==4.23.0" "PyYAML==6.0.2"
-          "$RUNNER_TEMP/venv/bin/python" scripts/validate.py
+          "$RUNNER_TEMP/mintswarm/bin/mintswarm-tenets" validate .

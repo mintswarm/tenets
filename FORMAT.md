@@ -1,10 +1,15 @@
 # Pack format (draft)
 
-The schemas in [`schemas/`](schemas/) define it, as JSON Schema (2020-12) written in YAML: `manifest.schema.yaml` for a repository's export declaration, `pack.schema.yaml`, `tenet.schema.yaml` for the front matter, and `settings.schema.yaml` for the tenets section of a repository's mintswarm settings. `scripts/validate.py` checks a repository against them, this one by default, plus what a schema can't say (ids match their packs and files, checks name declared gates, parameters are declared, the required sections are present, a `self` import names an exported pack):
+mintswarm defines it. The Rust types in [`crates/domain/src/tenets`](https://github.com/mintswarm/mintswarm/tree/master/crates/domain/src/tenets) are the one definition, and the schemas are generated from them into [`api/schemas/tenets/v1/`](https://github.com/mintswarm/mintswarm/tree/master/api/schemas/tenets/v1), as JSON Schema 2020-12 written in YAML: `manifest.schema.yaml` for a repository's export declaration, `pack.schema.yaml`, `tenet.schema.yaml` for the front matter, and `settings.schema.yaml` for the tenets section of a repository's mintswarm settings.
+
+`mintswarm-tenets validate [ROOT]` checks a repository against them, plus what a schema can't say: ids match their packs and files, gates use declared tools, parameters are declared and typed, tenets narrow their packs, the required sections are present, and a `self` import names an exported pack. This repository's CI installs it from a pinned mintswarm commit, with the toolchain mintswarm's `rust-toolchain.toml` pins there. To run it locally, use that toolchain too (`cargo install` doesn't read the source's `rust-toolchain.toml`):
 
 ```sh
-uv run --no-project --with jsonschema==4.23.0 --with pyyaml==6.0.2 scripts/validate.py [ROOT]
+cargo +1.89 install --locked --git https://github.com/mintswarm/mintswarm mintswarm-tenets
+mintswarm-tenets validate .
 ```
+
+A change to the format starts in mintswarm. The PR here that adapts the packs to it moves the pinned commit, `MINTSWARM_REV` in `.github/workflows/validate.yml`, in the same change.
 
 ## Export and import
 
