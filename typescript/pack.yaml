@@ -33,7 +33,7 @@ tools:
     choices:
       prettier: { package: { npm: "prettier" } }
       biome: { package: { npm: "@biomejs/biome" } }
-  - { id: "jscpd", package: { npm: "jscpd" } }
+  - { id: "jscpd", package: { npm: "jscpd" }, minimum: "4" }
 gates:
   - { id: "typecheck", run: "tsc --noEmit", output: "text", uses: ["typescript"] }
   - { id: "lint", run: "eslint . --format @microsoft/eslint-formatter-sarif", output: "sarif", uses: ["eslint"] }
@@ -41,4 +41,8 @@ gates:
     run: { prettier: "prettier --check .", biome: "biome format ." }
     output: "text"
     uses: ["formatter"]
-  - { id: "copy-paste", run: "jscpd --reporters sarif --output \"${TMPDIR:-/tmp}/jscpd\" .", output: "sarif", uses: ["jscpd"] }
+  - id: "copy-paste"
+    run: "jscpd --reporters sarif --output \"${TMPDIR}/jscpd\" ."
+    output: "sarif"
+    report: "${TMPDIR}/jscpd/jscpd-sarif.json"
+    uses: ["jscpd"]

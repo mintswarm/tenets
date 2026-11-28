@@ -3,7 +3,6 @@ id: "@mintswarm/tenets:rust/edition-inherited"
 statement: "The edition is set once, in [workspace.package] of the root Cargo.toml, and every crate inherits it."
 strength: "should"
 applies: { kind: ["code"], paths: ["**/Cargo.toml"] }
-check: { gate: "workspace", rules: ["edition-inherited"] }
 ---
 ## Rationale
 

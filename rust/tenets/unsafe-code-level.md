@@ -3,7 +3,6 @@ id: "@mintswarm/tenets:rust/unsafe-code-level"
 statement: "The unsafe_code lint level is set once, in [workspace.lints.rust], and code stays within it."
 strength: "should"
 applies: { kind: ["design", "plan", "code"], paths: ["Cargo.toml"] }
-check: { gate: "workspace", rules: ["unsafe-code-level"] }
 ---
 ## Rationale
 

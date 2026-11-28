@@ -3,7 +3,6 @@ id: "@mintswarm/tenets:rust/lockfile-committed"
 statement: "Cargo.lock at the workspace root is committed."
 strength: "should"
 applies: { kind: ["code"], paths: ["Cargo.lock", ".gitignore"] }
-check: { gate: "workspace", rules: ["lockfile-committed"] }
 ---
 ## Rationale
 

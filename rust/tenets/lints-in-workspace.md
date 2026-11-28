@@ -3,7 +3,6 @@ id: "@mintswarm/tenets:rust/lints-in-workspace"
 statement: "Lint levels are set once, in [workspace.lints] of the root Cargo.toml, and every crate takes them with [lints] workspace = true."
 strength: "should"
 applies: { kind: ["code"], paths: ["**/Cargo.toml"] }
-check: { gate: "workspace", rules: ["lints-in-workspace"] }
 ---
 ## Rationale
 

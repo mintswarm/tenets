@@ -112,6 +112,12 @@ gates:
 - **A role** (`choices`) is a slot that interchangeable tools fill. The choice in use is the one whose package the repository depends on or has installed; exactly one must be. A gate that uses a role gives one command per choice.
 - A gate names the tools it runs (`uses`), and tenets reach tools only through their check's gate.
 
+### What a gate returns
+
+- **Exit status:** 0 means clean, 1 means the gate ran and found problems, anything else means the gate itself failed (a missing tool, a crash), which is reported as such rather than as findings.
+- **Report:** a `sarif` gate writes SARIF to stdout, unless it names a `report` file, which may use `${TMPDIR}`, the job's own temporary directory. A `text` gate's output is read as a whole: its tenets map to the gate's result, not to rule ids.
+- A gate that uses a role gives one command per choice, always; a single command for a role is refused.
+
 ## Generic tenets and their checks
 
 A tenet that holds whatever the language (DRY, for one) is written once, in a language-neutral pack such as `engineering`, without a check. The tools that can check it differ by language, and many languages have none, so each language pack that can check it **refines** it with a tenet of its own that carries the check: `typescript/no-copy-paste` refines `engineering/dry` through jscpd. The generic tenet states the rule and its exceptions once; the refinements add the threshold and the tool.
@@ -124,7 +130,7 @@ YAML front matter, then Markdown sections.
 id: "<namespace>:<pack>/<slug>"         # canonical; the namespace from the manifest, the pack and the file name
 statement: "One line, imperative."       # what gets injected; may use {{ parameters }} for variants
 strength: "must"                         # must | should | may
-applies:                                 # narrows the pack's defaults; an axis left out keeps them
+applies:                                 # per field, replaces and narrows the pack's; a field left out keeps the pack's
   kind: ["code"]                         # design, plan, decomposition, code, test, docs, pr
   system: { lang: ["rust"] }                # dimensions: lang, tier, runtime, framework, engine…
   paths: ["**/*.rs"]
@@ -140,3 +146,11 @@ Sections, in this order:
 - `## Implications`: what following it costs or requires.
 - `## Exceptions`: cases it doesn't cover. Omitted when there are none.
 - `## Compliant` and `## Contradicting`: facts. Each is a list item, with an optional fenced example underneath. A fenced example's info string is its language, then `path=<path>` when the path matters. When the tenet has a check, the check must flag every contradicting example and pass every compliant one.
+
+## Applicability
+
+A tenet applies to a piece of work when it matches on each of the three axes (kind, target system, domain), and its `paths` filter, if any, matches the work's paths. `paths` is a filter, not an axis.
+
+- **Pack and tenet:** a field the tenet's `applies` gives replaces the pack's field of the same name, and must be narrower where the pack gives one: its kinds are among the pack's, and each system dimension's values are among the pack's for that dimension. A field the tenet leaves out keeps the pack's.
+- **An axis given nowhere** matches anything.
+- **Still open:** how target-system values match (exact, hierarchical or wildcard), how the profiles of a cross-cutting work item combine, and what a `paths` filter means for work with no changed files yet, such as a design.
