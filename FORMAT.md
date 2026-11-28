@@ -25,7 +25,7 @@
 
 A pack states what its language, framework or tools dictate. Choices that belong to the repository (formatting preferences, case style, layout, build system, where build output goes) are not principles. A pack takes them as parameters, so agents are told them and checks can use them. A framework pack can still dictate style when its tool does: a pack for black states black's formatting, because black leaves no choice.
 
-A pack's strengths are set for everyone who uses it: `must` only where the language, the framework or its tools leave no choice, or where breaking the principle breaks other people's code; `should` for best practice. A repository can override a principle's strength in its own settings, either way. Lowering a strength, or switching a principle off, needs a reason, recorded with the override. Choices of the repository's own belong in its local principles.
+A pack's strengths are set for everyone who uses it: `must` only where the language, the framework or its tools leave no choice, or where breaking the principle breaks other people's code; `should` for best practice. A repository can override a principle's strength in its own settings, either way, or mark it `skip`. The check compares each override with the strength the principle declares in the locked pack version: lowering a strength, and skipping, need a reason recorded with the override. A skipped principle is not rendered to any stage, as an instruction or as a lens. Choices of the repository's own belong in its local principles.
 
 A parameter's value comes from the repository whenever the repository already records it, so it is never maintained in two places:
 
