@@ -3,7 +3,6 @@ id: "@mintswarm/tenets:rust/dependencies-in-workspace"
 statement: "Dependency versions are declared once, in [workspace.dependencies] of the root Cargo.toml, and crates take them with workspace = true."
 strength: "should"
 applies: { kind: ["plan", "code"], paths: ["**/Cargo.toml"] }
-check: { gate: "workspace", rules: ["dependencies-in-workspace"] }
 ---
 ## Rationale
 

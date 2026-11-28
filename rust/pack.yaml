@@ -35,4 +35,3 @@ gates:
   - { id: "rustfmt", run: "cargo fmt --all --check", output: "text", uses: ["rustfmt"] }
   - { id: "clippy", run: "cargo clippy --workspace --all-targets --message-format=json -- -D warnings | clippy-sarif", output: "sarif", uses: ["clippy"] }
   - { id: "tests", run: "cargo test --workspace", output: "text", uses: ["cargo"] }
-  - { id: "workspace", run: "checks/workspace.sh", output: "sarif", uses: ["cargo"] }

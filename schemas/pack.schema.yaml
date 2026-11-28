@@ -123,6 +123,12 @@ $defs:
             propertyNames: { $ref: "tenet.schema.yaml#/$defs/slug" }
             additionalProperties: { type: string, minLength: 1 }
       output: { enum: [sarif, text] }
+      report:
+        description: >
+          Where a sarif gate writes its report, when not to stdout; may use ${TMPDIR}. Without it, the SARIF is the
+          command's stdout.
+        type: string
+        minLength: 1
       uses:
         description: "The ids of the pack's tools the command runs."
         type: array
