@@ -4,7 +4,8 @@ title: "Tenet settings"
 description: >
   The tenets section of a repository's mintswarm settings (on its work branch): which packs it uses,
   pinned how, and its overrides. Kept here while the format moves; mintswarm's crates/config takes it over later.
-  Rules that need the pack itself (an override that lowers the declared strength needs a reason; a derivable
+  Rules that need the pack itself (an override that lowers the declared strength needs a reason; importing
+  another repository's internal pack needs a reason; an override names a tenet the pack has; a derivable
   parameter can't be set) are the tenets check's, not this schema's.
 type: object
 additionalProperties: false
@@ -23,12 +24,16 @@ $defs:
         type: string
         pattern: "^@[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9._-]*:[a-z][a-z0-9-]*$"
       from:
-        description: "https://…, git+https://…, git+ssh://… for external packs; repo:<path> for local ones."
+        description: "https://…, git+https://…, git+ssh://… for another repository's packs; self for this repository's own, read at the job's base commit and located by its manifest."
         type: string
-        pattern: "^(https://|git\\+https://|git\\+ssh://|repo:)"
+        pattern: "^(https://|git\\+https://|git\\+ssh://|self$)"
       tag: { type: string, minLength: 1 }
       hash: { type: string, pattern: "^(sha256:[0-9a-f]{64}|[0-9a-f]{40}|[0-9a-f]{64})$" }
       enabled: { type: boolean, default: true }
+      reason:
+        description: "Why this repository imports another repository's internal pack; the tenets check requires it then."
+        type: string
+        minLength: 1
       bias: { type: number, minimum: 0, maximum: 1 }
       parameters:
         description: "Values for parameters the repository records nowhere else."
@@ -41,7 +46,7 @@ $defs:
         propertyNames: { pattern: "^[a-z][a-z0-9-]*$" }
         additionalProperties: { $ref: "#/$defs/override" }
     allOf:
-      - if: { properties: { from: { pattern: "^repo:" } } }
+      - if: { properties: { from: { const: "self" } } }
         then: { not: { anyOf: [{ required: [tag] }, { required: [hash] }] } }
         else: { oneOf: [{ required: [tag] }, { required: [hash] }] }
   override:

@@ -1,17 +1,37 @@
 # Pack format (draft)
 
-The schemas in [`schemas/`](schemas/) define it, as JSON Schema (2020-12) written in YAML: `pack.schema.yaml`, `tenet.schema.yaml` for the front matter, and `settings.schema.yaml` for the tenets section of a repository's mintswarm settings. `scripts/validate.py` checks every pack against them, plus what a schema can't say (ids match their paths, checks name declared gates, parameters are declared, the required sections are present):
+The schemas in [`schemas/`](schemas/) define it, as JSON Schema (2020-12) written in YAML: `manifest.schema.yaml` for a repository's export declaration, `pack.schema.yaml`, `tenet.schema.yaml` for the front matter, and `settings.schema.yaml` for the tenets section of a repository's mintswarm settings. `scripts/validate.py` checks a repository against them, this one by default, plus what a schema can't say (ids match their packs and files, checks name declared gates, parameters are declared, the required sections are present, a `self` import names an exported pack):
 
 ```sh
-uv run --with jsonschema==4.23.0 --with pyyaml==6.0.2 scripts/validate.py
+uv run --no-project --with jsonschema==4.23.0 --with pyyaml==6.0.2 scripts/validate.py [ROOT]
 ```
+
+## Export and import
+
+A repository that hosts tenets **exports** them in `.mintswarm/tenets.yaml`, at that fixed path in every tenet source (a git commit, or the root of an https archive). A repository that uses tenets **imports** them in the `tenets` section of its `.mintswarm/config.yaml`.
+
+```yaml
+# .mintswarm/tenets.yaml
+namespace: "@mintswarm/tenets"          # the @<org>/<repo> of every id in these packs
+packs:
+  rust: { path: "rust", intent: "public" }
+```
+
+- **`namespace`** is declared, not read from where the source was fetched, so a mirror, a fork or an archive serves the same ids. An import of `@org/repo:pack` is refused when the source's namespace is different.
+- **`packs`** maps each pack's name to its directory. The pack's id is `<namespace>:<name>`, and its `pack.yaml` `id` is the name; the directory can be called anything and live anywhere in the repository.
+- **`intent`** is what the author promises, not access control: anything in a public repository can be used.
+  - `public`: ids stay stable, tags follow semver, tenets are deprecated before they are removed, and a strength is raised only in a minor or major release.
+  - `internal`: no promise; the pack may change or go at any time. Another repository importing it gives a `reason` on the import entry, as for lowering a strength.
+- **A repository's own packs** are imported with `from: self`, read at the job's base commit; the manifest gives their path, and intent doesn't apply.
 
 ## Layout
 
+A pack's directory, wherever the manifest puts it:
+
 ```
-<pack>/
-  pack.yaml               # the manifest
-  tenets/<slug>.md    # one tenet per file
+<pack directory>/
+  pack.yaml               # the pack's own description
+  tenets/<slug>.md        # one tenet per file
   checks/                 # scripts the tenets' checks run, if any
 ```
 
@@ -19,7 +39,7 @@ uv run --with jsonschema==4.23.0 --with pyyaml==6.0.2 scripts/validate.py
 
 | Field | Meaning |
 | --- | --- |
-| `id` | the pack's name, equal to the directory name |
+| `id` | the pack's name, equal to its key in `.mintswarm/tenets.yaml` |
 | `name` | display name |
 | `description` | one paragraph |
 | `applies` | defaults for every tenet in the pack, on the three axes (see below) |
@@ -58,7 +78,7 @@ parameters:
 YAML front matter, then Markdown sections.
 
 ```yaml
-id: "@mintswarm/tenets:<pack>/<slug>"   # canonical; equals the pack and the file name
+id: "<namespace>:<pack>/<slug>"         # canonical; the namespace from the manifest, the pack and the file name
 statement: "One line, imperative."       # what gets injected; may use {{ parameters }} for variants
 strength: "must"                         # must | should | may
 applies:                                 # narrows the pack's defaults; an axis left out keeps them

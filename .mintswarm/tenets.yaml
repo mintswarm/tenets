@@ -1,0 +1,5 @@
+# The tenet packs this repository exports (schemas/manifest.schema.yaml). A repository that uses
+# them imports them in the tenets section of its own .mintswarm/config.yaml.
+namespace: "@mintswarm/tenets"
+packs:
+  rust: { path: "rust", intent: "public" }
