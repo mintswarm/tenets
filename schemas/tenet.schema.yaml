@@ -1,14 +1,14 @@
 $schema: "https://json-schema.org/draft/2020-12/schema"
-$id: "https://github.com/mintswarm/tenets/schemas/principle.schema.yaml"
-title: "Principle front matter"
-description: "The YAML front matter of principles/<slug>.md."
+$id: "https://github.com/mintswarm/tenets/schemas/tenet.schema.yaml"
+title: "Tenet front matter"
+description: "The YAML front matter of tenets/<slug>.md."
 type: object
 additionalProperties: false
 required: [id, statement, strength]
 properties:
   id:
     description: "Canonical id: @<org>/<repo>:<pack>/<slug>, matching the pack directory and the file name."
-    $ref: "#/$defs/principle_id"
+    $ref: "#/$defs/tenet_id"
   statement:
     description: "One line, imperative; what gets injected. May use {{ parameter }}."
     type: string
@@ -19,8 +19,8 @@ properties:
   applies:
     $ref: "#/$defs/applies"
   refines:
-    description: "A more general principle this one makes concrete."
-    $ref: "#/$defs/principle_id"
+    description: "A more general tenet this one makes concrete."
+    $ref: "#/$defs/tenet_id"
   check:
     type: object
     additionalProperties: false
@@ -30,7 +30,7 @@ properties:
         description: "The id of a gate in the pack's pack.yaml."
         $ref: "#/$defs/slug"
       rules:
-        description: "SARIF ruleIds in the gate's output that map to this principle; absent means the whole gate result."
+        description: "SARIF ruleIds in the gate's output that map to this tenet; absent means the whole gate result."
         type: array
         minItems: 1
         uniqueItems: true
@@ -39,11 +39,11 @@ $defs:
   slug:
     type: string
     pattern: "^[a-z][a-z0-9-]*$"
-  principle_id:
+  tenet_id:
     type: string
     pattern: "^@[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9._-]*:[a-z][a-z0-9-]*/[a-z][a-z0-9-]*$"
   applies:
-    description: "Where a principle applies. An axis left out means any; in a principle it narrows the pack's defaults."
+    description: "Where a tenet applies. An axis left out means any; in a tenet it narrows the pack's defaults."
     type: object
     additionalProperties: false
     properties:

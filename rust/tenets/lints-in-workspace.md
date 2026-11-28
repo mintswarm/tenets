@@ -7,7 +7,7 @@ check: { gate: "workspace", rules: ["lints-in-workspace"] }
 ---
 ## Rationale
 
-Every crate is held to the same rules, and the checks other principles rely on (`unwrap_used`, `missing_docs`, `undocumented_unsafe_blocks`) are on everywhere.
+Every crate is held to the same rules, and the checks other tenets rely on (`unwrap_used`, `missing_docs`, `undocumented_unsafe_blocks`) are on everywhere.
 
 ## Compliant
 

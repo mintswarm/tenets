@@ -8,17 +8,17 @@ required: [id, name]
 properties:
   id:
     description: "The pack's name, equal to its directory."
-    $ref: "principle.schema.yaml#/$defs/slug"
+    $ref: "tenet.schema.yaml#/$defs/slug"
   name: { type: string, minLength: 1 }
   description: { type: string }
   applies:
-    description: "Defaults for every principle in the pack."
-    $ref: "principle.schema.yaml#/$defs/applies"
+    description: "Defaults for every tenet in the pack."
+    $ref: "tenet.schema.yaml#/$defs/applies"
   parameters:
     type: array
     items: { $ref: "#/$defs/parameter" }
   context:
-    description: "Lines rendered once ahead of the pack's principles; may use {{ parameter }}."
+    description: "Lines rendered once ahead of the pack's tenets; may use {{ parameter }}."
     type: array
     items: { type: string, minLength: 1, pattern: "^[^\\n]+$" }
   gates:
@@ -59,6 +59,6 @@ $defs:
     additionalProperties: false
     required: [id, run, output]
     properties:
-      id: { $ref: "principle.schema.yaml#/$defs/slug" }
+      id: { $ref: "tenet.schema.yaml#/$defs/slug" }
       run: { type: string, minLength: 1 }
       output: { enum: [sarif, text] }
