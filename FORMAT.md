@@ -3,7 +3,7 @@
 The schemas in [`schemas/`](schemas/) define it, as JSON Schema (2020-12) written in YAML: `pack.schema.yaml`, `principle.schema.yaml` for the front matter, and `settings.schema.yaml` for the principles section of a repository's mintswarm settings. `scripts/validate.py` checks every pack against them, plus what a schema can't say (ids match their paths, checks name declared gates, parameters are declared, the required sections are present):
 
 ```sh
-uv run --with jsonschema --with pyyaml scripts/validate.py
+uv run --with jsonschema==4.23.0 --with pyyaml==6.0.2 scripts/validate.py
 ```
 
 ## Layout
