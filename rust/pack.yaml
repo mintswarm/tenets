@@ -1,0 +1,16 @@
+id: "rust"
+name: "Rust"
+description: "Rust in one Cargo workspace at the repository root, formatted by rustfmt, linted by clippy and tested by cargo-nextest."
+applies:
+  kind: ["design", "plan", "code", "test"]
+  system: { lang: ["rust"] }
+  paths: ["**/*.rs", "**/Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "rustfmt.toml", ".cargo/config.toml"]
+parameters:
+  - { name: "max_width", type: "integer", default: 100, choices: [80, 100, 120] }
+  - { name: "unsafe_code", type: "string", default: "forbid", choices: ["forbid", "deny"] }
+  - { name: "target_dir", type: "string", default: "build/target" }
+gates:
+  - { id: "rustfmt", run: "cargo fmt --all --check", output: "text" }
+  - { id: "clippy", run: "cargo clippy --workspace --all-targets --message-format=json -- -D warnings | clippy-sarif", output: "sarif" }
+  - { id: "tests", run: "cargo nextest run --workspace && cargo test --doc --workspace", output: "text" }
+  - { id: "workspace", run: "checks/workspace.sh", output: "sarif" }
