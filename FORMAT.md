@@ -151,6 +151,10 @@ Sections, in this order:
 
 A tenet applies to a piece of work when it matches on each of the three axes (kind, target system, domain), and its `paths` filter, if any, matches the work's paths. `paths` is a filter, not an axis.
 
+- **`kind` decides which stages a tenet reaches.** A tenet whose kinds don't include `design` never reaches a design; most tenets about files say `code` or `plan`.
+- **`paths` narrows only artefacts that have paths:** for code and tests, the files the change touches; for a plan, its footprint's entries, matched as names, whether or not the files exist yet. For a design, a decomposition and other artefacts without paths, `paths` is not consulted, and the kind and the other axes decide.
+- **A tenet's paths name the files it governs**, never the files they produce: a tenet about where build output goes governs the build configuration, because output never appears in a diff or a footprint.
+
 - **Pack and tenet:** a field the tenet's `applies` gives replaces the pack's field of the same name, and must be narrower where the pack gives one: its kinds are among the pack's, and each system dimension's values are among the pack's for that dimension. A field the tenet leaves out keeps the pack's.
 - **An axis given nowhere** matches anything.
-- **Still open:** how target-system values match (exact, hierarchical or wildcard), how the profiles of a cross-cutting work item combine, and what a `paths` filter means for work with no changed files yet, such as a design.
+- **Still open:** how target-system values match (exact, hierarchical or wildcard), and how the profiles of a cross-cutting work item combine.
