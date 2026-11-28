@@ -1,5 +1,17 @@
-# mintswarm principles
+# mintswarm tenets
 
-Principle packs for [mintswarm](https://github.com/mintswarm/mintswarm): statements, with evidence and checks, that tell agents how to produce artefacts and give reviewers the lenses to judge them by.
+The principle packs [mintswarm](https://github.com/mintswarm/mintswarm) provides. A principle is one statement of how work should be done (design, planning, code, tests), with its rationale, the facts that show compliance or contradiction, and, where a script can decide it, a check. mintswarm uses principles twice: as instructions for the agents that produce an artefact, and as lenses for the agents that review or judge it.
 
-The design is [mintswarm#705](https://github.com/mintswarm/mintswarm/issues/705). The pack format here is a working draft and changes as the first packs are written.
+## Packs
+
+Each top-level directory is one pack, addressed as `@mintswarm/tenets:<pack>`. A principle's canonical id is `@mintswarm/tenets:<pack>/<slug>`. Packs are versioned separately, with tags named `<pack>/v<semver>`, such as `rust/v0.1.0`.
+
+A repository enables packs in its mintswarm settings, pinned to a tag or a hash. mintswarm fetches them from here; they are never copied into the repository that uses them.
+
+## Status
+
+Design phase. The pack format is a working draft and changes as the first packs are written. The design is [mintswarm#705](https://github.com/mintswarm/mintswarm/issues/705).
+
+## Licence
+
+Licensed under the [Apache License, Version 2.0](LICENSE): principle texts, examples and check scripts alike.
