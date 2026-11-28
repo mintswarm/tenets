@@ -1,6 +1,6 @@
 ---
 id: "@mintswarm/tenets:rust/rustfmt-formats"
-statement: "rustfmt formats all Rust code, configured by rustfmt.toml with max_width = {{ max_width }}; nothing is formatted by hand or exempted from it."
+statement: "rustfmt formats all Rust code; nothing is formatted by hand or exempted from it."
 strength: "must"
 applies: { kind: ["code", "test"] }
 check: { gate: "rustfmt" }

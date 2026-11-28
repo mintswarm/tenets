@@ -1,6 +1,6 @@
 ---
 id: "@mintswarm/tenets:rust/unsafe-code-level"
-statement: "unsafe_code is set to {{ unsafe_code }} for the whole workspace."
+statement: "The unsafe_code lint level is set once, in [workspace.lints.rust], and code stays within it."
 strength: "must"
 applies: { kind: ["design", "plan", "code"], paths: ["Cargo.toml"] }
 check: { gate: "workspace", rules: ["unsafe-code-level"] }
@@ -11,7 +11,7 @@ Unsafe code is where memory safety rests on people rather than the compiler; the
 
 ## Implications
 
-With `forbid`, a design that needs `unsafe` changes the setting first, as its own decision. With `deny`, each use carries `#[expect(unsafe_code, reason = "…")]`.
+The level is the repository's choice (the `unsafe_code` parameter, read from `Cargo.toml`). Under `forbid`, a design that needs `unsafe` changes the level first, as its own decision. Under `deny`, each use carries `#[expect(unsafe_code, reason = "…")]`.
 
 ## Compliant
 

@@ -17,16 +17,39 @@
 | `name` | display name |
 | `description` | one paragraph |
 | `applies` | defaults for every principle in the pack, on the three axes (see below) |
-| `parameters` | values a repository chooses when it enables the pack; principles use them as `{{ name }}` |
+| `parameters` | the repository's choices the pack depends on (see [Parameters](#parameters)) |
+| `context` | lines rendered once, ahead of the pack's principles, telling agents the repository's choices; they may use `{{ name }}` |
 | `gates` | commands whose SARIF output checks refer to |
 
-## A principle: `principles/<slug>.md`
+## Parameters
+
+A pack states what its language, framework or tools dictate. Choices that belong to the repository (formatting preferences, case style, layout, build system, where build output goes) are not principles. A pack takes them as parameters, so agents are told them and checks can use them. A framework pack can still dictate style when its tool does: a pack for black states black's formatting, because black leaves no choice.
+
+A parameter's value comes from the repository whenever the repository already records it, so it is never maintained in two places:
+
+```yaml
+parameters:
+  - name: "max_width"
+    type: "integer"
+    derive:
+      - { file: "rustfmt.toml", format: "toml", key: "max_width" }
+      - { file: ".rustfmt.toml", format: "toml", key: "max_width" }
+    default: 100            # the tool's own default, used when no source has the key
+```
+
+- `derive` is an ordered list of sources. Each one names a file, its format (`toml`, `yaml`, `json`, `ini`) and a key path. The first source that exists and has the key gives the value.
+- `default` applies when no source has the value. For a tool setting it is the tool's own default, so the parameter reflects what the tool actually does.
+- A parameter without `derive` is one the repository records nowhere else. Its value is set in the repository's pack reference, or the `default` applies.
+- A repository that sets a value for a derivable parameter in its pack reference fails the pack check. The file is the single source.
+- The runner resolves parameters from the trusted tree at the job's base commit and records the values in the output's pin record. The plane's check resolves them the same way.
+
+
 
 YAML front matter, then Markdown sections.
 
 ```yaml
 id: "@mintswarm/tenets:<pack>/<slug>"   # canonical; equals the pack and the file name
-statement: "One line, imperative."       # what gets injected; may use {{ parameters }}
+statement: "One line, imperative."       # what gets injected; may use {{ parameters }} for variants
 strength: "must"                         # must | should | may
 applies:                                 # narrows the pack's defaults; an axis left out keeps them
   kind: ["code"]                         # design, plan, decomposition, code, test, docs, pr
