@@ -87,6 +87,7 @@ parameters:
 ```
 
 - `derive` is an ordered list of sources. Each one names a file, its format (`toml`, `yaml`, `json`, `ini`) and a key path. The first source that exists and has the key gives the value.
+- The file is looked up first in the root directory of each selected component whose profile the pack's `applies.system` matches, then at the repository root: a package outside the root keeps its own `package.json` and formatter config, and those describe the code the tenets govern. Components that give different values are a problem, not a choice.
 - `default` applies when no source has the value. For a tool setting it is the tool's own default, so the parameter reflects what the tool actually does.
 - A parameter without `derive` is one the repository records nowhere else. Its value is set in the repository's pack reference, or the `default` applies.
 - A repository that sets a value for a derivable parameter in its pack reference fails the pack check. The file is the single source.
@@ -156,10 +157,13 @@ Sections, in this order:
 
 A tenet applies to a piece of work when it matches on each of the three axes (kind, target system, domain), and its `paths` filter, if any, matches the work's paths. `paths` is a filter, not an axis.
 
-- **`kind` decides which stages a tenet reaches.** A tenet whose kinds don't include `design` never reaches a design; most tenets about files say `code` or `plan`.
-- **`paths` narrows only artefacts that have paths:** for code and tests, the files the change touches; for a plan, its footprint's entries, matched as names, whether or not the files exist yet. For a design, a decomposition and other artefacts without paths, `paths` is not consulted, and the kind and the other axes decide.
+A stage renders for a selection: the kinds it produces or judges, the work item's components, and the paths it touches. The consuming repository declares each component's target system and domains (in mintswarm, `components.<name>.system` and `domain` in `.mintswarm/config.yaml`), and the selection's profile is the union of its components': a work item spanning a Rust crate and a React app has `lang: [rust, ts]`. The components are the ones the work item names, plus those whose paths it touches.
+
+- **`kind` decides which stages a tenet reaches.** A stage often covers several kinds (implementation writes code, tests, docs and its commit and PR text), and a tenet reaches it when its kinds share one with the stage's. A tenet whose kinds don't include `design` never reaches a design; most tenets about files say `code` or `plan`.
+- **Target system and domain match exactly:** every dimension the tenet names shares a value with the profile's, and its domains, if any, share one with the profile's. A dimension or domain the profile lacks matches nothing the tenet names, so a `lang: [rust]` tenet never reaches a component that declares no `lang`.
+- **`paths` narrows only artefacts that have paths:** for code and tests, the files the change touches; for a plan, its footprint's entries, matched as names, whether or not the files exist yet, and an entry that is itself a glob (`crates/runner/**`) is expanded over the repository's files first. For a design, a decomposition and other artefacts without paths, `paths` is not consulted, and the kind and the other axes decide.
 - **A tenet's paths name the files it governs**, never the files they produce: a tenet about where build output goes governs the build configuration, because output never appears in a diff or a footprint.
 
 - **Pack and tenet:** a field the tenet's `applies` gives replaces the pack's field of the same name, and must be narrower where the pack gives one: its kinds are among the pack's, and each system dimension's values are among the pack's for that dimension. A field the tenet leaves out keeps the pack's.
 - **An axis given nowhere** matches anything.
-- **Still open:** how target-system values match (exact, hierarchical or wildcard), and how the profiles of a cross-cutting work item combine.
+- **Still open:** whether system values need hierarchy or wildcards (`ts` within `js`, say); exact matching has sufficed so far.
