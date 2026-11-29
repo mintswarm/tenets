@@ -161,5 +161,6 @@ A tenet applies to a piece of work when it matches on each of the three axes (ki
 - **A tenet's paths name the files it governs**, never the files they produce: a tenet about where build output goes governs the build configuration, because output never appears in a diff or a footprint.
 
 - **Pack and tenet:** a field the tenet's `applies` gives replaces the pack's field of the same name, and must be narrower where the pack gives one: its kinds are among the pack's, and each system dimension's values are among the pack's for that dimension. A field the tenet leaves out keeps the pack's.
+- **`lang` takes canonical language names:** a language's full name, lowercase, as GitHub Linguist names it: `rust`, `typescript`, `javascript`, `c++`, `c#`. Values match exactly, so a pack and a repository must spell a language the same way. Any such name is accepted; the usual abbreviations (`ts`, `js`, `py`, `cpp`…) are refused, since they are how the name gets missed.
 - **An axis given nowhere** matches anything.
 - **Still open:** how target-system values match (exact, hierarchical or wildcard), and how the profiles of a cross-cutting work item combine.

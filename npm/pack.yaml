@@ -3,7 +3,7 @@ name: "npm packages"
 description: "The npm package ecosystem, whichever package manager drives it (npm, pnpm, yarn): package.json, lockfiles, dependencies and scripts."
 applies:
   kind: ["plan", "code"]
-  system: { lang: ["ts", "js"] }
+  system: { lang: ["typescript", "javascript"] }
   paths: ["**/package.json", "**/package-lock.json", "**/pnpm-lock.yaml", "**/pnpm-workspace.yaml", "**/yarn.lock", "**/.npmrc"]
 parameters:
   - name: "package_manager"

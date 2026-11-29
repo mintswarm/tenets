@@ -3,7 +3,7 @@ name: "TypeScript"
 description: "The TypeScript language and its compiler, type-checked by tsc and linted with type information by typescript-eslint."
 applies:
   kind: ["design", "plan", "code", "test"]
-  system: { lang: ["ts"] }
+  system: { lang: ["typescript"] }
   paths: ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts", "**/tsconfig*.json"]
 parameters:
   - name: "max_width"
