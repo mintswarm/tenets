@@ -5,6 +5,10 @@
 #   MINTSWARM_REV in the same change.
 # - drift (not required) uses the validator from mintswarm's master. When it fails and validate
 #   passes, mintswarm has changed the format since the pin: adapt the packs and move the pin.
+#   Outside a PR (the weekly run, a push to master) a failure opens an issue here, or comments on
+#   the open one, and a pass closes it; GitHub's own email for a failed scheduled run reaches
+#   only whoever last edited the schedule. GitHub pauses scheduled workflows in a public
+#   repository after 60 days without activity; re-enable this one from the Actions tab.
 name: validate
 
 on:
@@ -38,6 +42,9 @@ jobs:
     name: drift
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -54,3 +61,17 @@ jobs:
         run: .github/scripts/install-mintswarm-tenets.sh "${{ steps.master.outputs.rev }}" "$RUNNER_TEMP/mintswarm"
       - name: Validate the packs
         run: '"$RUNNER_TEMP/mintswarm/bin/mintswarm-tenets" validate .'
+      - name: Report drift
+        if: failure() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: .github/scripts/report-drift.sh failed "${{ steps.master.outputs.rev }}"
+      - name: Close a drift report
+        if: success() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: .github/scripts/report-drift.sh passed "${{ steps.master.outputs.rev }}"
