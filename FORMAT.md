@@ -9,7 +9,7 @@ cargo +1.89 install --locked --git https://github.com/mintswarm/mintswarm mintsw
 mintswarm-tenets validate .
 ```
 
-A change to the format starts in mintswarm. The PR here that adapts the packs to it moves the pinned commit, `MINTSWARM_REV` in `.github/workflows/validate.yml`, in the same change.
+A change to the format starts in mintswarm. The PR here that adapts the packs to it moves the pinned commit, `MINTSWARM_REV` in `.github/workflows/validate.yml`, in the same change. The `drift` check, which isn't required, validates with mintswarm's `master` on every PR and weekly. When it fails while `validate` passes, mintswarm has changed the format since the pin. On the weekly run a failure opens an issue here (or comments on the open one), and the next weekly pass closes it.
 
 ## Export and import
 
