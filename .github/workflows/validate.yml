@@ -1,18 +1,24 @@
-# Validates the packs this repository exports with mintswarm's own validator, mintswarm-tenets,
-# built from a pinned mintswarm commit. A change to the tenet format starts in mintswarm; the PR
-# here that adapts the packs to it moves MINTSWARM_REV in the same change.
+# Validates the packs this repository exports with mintswarm's own validator, mintswarm-tenets.
+#
+# - validate (required) uses the validator built from the pinned mintswarm commit. A change to
+#   the tenet format starts in mintswarm; the PR here that adapts the packs to it moves
+#   MINTSWARM_REV in the same change.
+# - drift (not required) uses the validator from mintswarm's master. When it fails and validate
+#   passes, mintswarm has changed the format since the pin: adapt the packs and move the pin.
 name: validate
 
 on:
   pull_request:
   push:
     branches: [master]
+  schedule:
+    - cron: "17 6 * * 1"
 
 permissions:
   contents: read
 
 env:
-  MINTSWARM_REV: 29ca13a88526ec0d60470cd8d3fb206ad5ccc8a4
+  MINTSWARM_REV: d3595fa5dd56522c17845ec83ffea409d24dec63
 
 jobs:
   validate:
@@ -23,21 +29,28 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Install mintswarm-tenets
-        shell: bash
-        run: |
-          set -euo pipefail
-          # cargo install doesn't read the source's rust-toolchain.toml, so take the toolchain
-          # mintswarm pins at that commit rather than whatever this runner defaults to.
-          channel="$(curl -fsSL "https://raw.githubusercontent.com/mintswarm/mintswarm/$MINTSWARM_REV/rust-toolchain.toml" \
-            | sed -n 's/^channel *= *"\(.*\)"$/\1/p')"
-          test -n "$channel"
-          rustup toolchain install "$channel" --profile minimal
-          cargo "+$channel" install --quiet --locked \
-            --git https://github.com/mintswarm/mintswarm --rev "$MINTSWARM_REV" \
-            --root "$RUNNER_TEMP/mintswarm" mintswarm-tenets
+      - name: Install mintswarm-tenets at the pinned commit
+        run: .github/scripts/install-mintswarm-tenets.sh "$MINTSWARM_REV" "$RUNNER_TEMP/mintswarm"
       - name: Validate the packs
-        shell: bash
+        run: '"$RUNNER_TEMP/mintswarm/bin/mintswarm-tenets" validate .'
+
+  drift:
+    name: drift
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Resolve mintswarm's master
+        id: master
         run: |
           set -euo pipefail
-          "$RUNNER_TEMP/mintswarm/bin/mintswarm-tenets" validate .
+          rev="$(git ls-remote https://github.com/mintswarm/mintswarm.git refs/heads/master | cut -f1)"
+          test -n "$rev"
+          echo "rev=$rev" >> "$GITHUB_OUTPUT"
+          echo "Pinned: $MINTSWARM_REV; master: $rev" >> "$GITHUB_STEP_SUMMARY"
+      - name: Install mintswarm-tenets at master
+        run: .github/scripts/install-mintswarm-tenets.sh "${{ steps.master.outputs.rev }}" "$RUNNER_TEMP/mintswarm"
+      - name: Validate the packs
+        run: '"$RUNNER_TEMP/mintswarm/bin/mintswarm-tenets" validate .'
