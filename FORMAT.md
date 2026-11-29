@@ -27,7 +27,7 @@ packs:
 - **`intent`** is what the author promises, not access control: anything in a public repository can be used.
   - `public`: ids stay stable, tags follow semver, tenets are deprecated before they are removed, and a strength is raised only in a minor or major release.
   - `internal`: no promise; the pack may change or go at any time. Another repository importing it gives a `reason` on the import entry, as for lowering a strength.
-- **A repository's own packs** are imported with `from: self`, read at the job's base commit; the manifest gives their path, and intent doesn't apply.
+- **A repository's own packs** are imported with `from: self`, read from the importing repository itself; the manifest gives their path, and intent doesn't apply.
 
 ## Conventions
 
@@ -40,7 +40,7 @@ tenets:
     precedence: "tenets"        # or "conventions"; required, no default
 ```
 
-The order an agent follows is strict: the repository's tenet overrides, then the winner, then the other, then memories. The runner renders it into every stage's instructions. A stage never chooses between them: it follows the winner and reports each conflict it finds, so the owner can fix one side later.
+Where a convention and a tenet disagree, the side `precedence` names wins, and the repository's own tenet overrides come before both. How a tool that uses the packs presents the two to an agent, and what it does with a conflict, is up to that tool.
 
 ## Layout
 
@@ -70,7 +70,7 @@ A pack's directory, wherever the manifest puts it:
 
 A pack states what its language, framework or tools dictate. Choices that belong to the repository (formatting preferences, case style, layout, build system, where build output goes) are not tenets. A pack takes them as parameters, so agents are told them and checks can use them. A framework pack can still dictate style when its tool does: a pack for black states black's formatting, because black leaves no choice.
 
-A pack's strengths are set for everyone who uses it: `must` only where the language, the framework or its tools leave no choice, or where breaking the tenet breaks other people's code; `should` for best practice. A repository can override a tenet's strength in its own settings, either way, or mark it `skip`. The check compares each override with the strength the tenet declares in the locked pack version: lowering a strength, and skipping, need a reason recorded with the override. A skipped tenet is not applied at all: it is not rendered to any stage, as an instruction or as a lens, and nothing is spent interpreting its check's results.
+A pack's strengths are set for everyone who uses it: `must` only where the language, the framework or its tools leave no choice, or where breaking the tenet breaks other people's code; `should` for best practice. A repository can override a tenet's strength in its own settings, either way, or mark it `skip`. Lowering a strength below the one the tenet declares, and skipping, need a reason recorded with the override. A skipped tenet is not applied at all: it is not given to an agent, and its check's results are not interpreted.
 
 Gates and tenets are separate. A gate is deterministic code; whether it runs is the repository's gate configuration, not any tenet's. A tenet's check interprets a gate's results: it names the gate and the SARIF rule ids that are about it. Skipping a tenet drops its rule ids from what is interpreted, reported and judged. Choices of the repository's own belong in its local tenets.
 
@@ -90,11 +90,10 @@ parameters:
 - `default` applies when no source has the value. For a tool setting it is the tool's own default, so the parameter reflects what the tool actually does.
 - A parameter without `derive` is one the repository records nowhere else. Its value is set in the repository's pack reference, or the `default` applies.
 - A repository that sets a value for a derivable parameter in its pack reference fails the pack check. The file is the single source.
-- The runner resolves parameters from the trusted tree at the job's base commit and records the values in the output's pin record. The plane's check resolves them the same way.
 
 ## Tools
 
-A pack declares the tools it needs, so the runner can probe for them before a job starts, scaffolding knows what to install, and a skipped tenet whose tool nothing else needs doesn't have to be installed.
+A pack declares the tools it needs, so a tool that runs its gates can check they are installed, and knows what to install. A skipped tenet's tool, if nothing else needs it, needn't be.
 
 ```yaml
 tools:
@@ -120,7 +119,7 @@ gates:
 ### What a gate returns
 
 - **Exit status:** 0 means clean, 1 means the gate ran and found problems, anything else means the gate itself failed (a missing tool, a crash), which is reported as such rather than as findings.
-- **Report:** a `sarif` gate writes SARIF to stdout, unless it names a `report` file, which may use `${TMPDIR}`, the job's own temporary directory. A `text` gate's output is read as a whole: its tenets map to the gate's result, not to rule ids.
+- **Report:** a `sarif` gate writes SARIF to stdout, unless it names a `report` file, which may use `${TMPDIR}`, a temporary directory the gate's caller provides. A `text` gate's output is read as a whole: its tenets map to the gate's result, not to rule ids.
 - A gate that uses a role gives one command per choice, always; a single command for a role is refused.
 
 ## Generic tenets and their checks
@@ -156,9 +155,9 @@ Sections, in this order:
 
 A tenet applies to a piece of work when it matches on each of the three axes (kind, target system, domain), and its `paths` filter, if any, matches the work's paths. `paths` is a filter, not an axis.
 
-- **`kind` decides which stages a tenet reaches.** A tenet whose kinds don't include `design` never reaches a design; most tenets about files say `code` or `plan`.
-- **`paths` narrows only artefacts that have paths:** for code and tests, the files the change touches; for a plan, its footprint's entries, matched as names, whether or not the files exist yet. For a design, a decomposition and other artefacts without paths, `paths` is not consulted, and the kind and the other axes decide.
-- **A tenet's paths name the files it governs**, never the files they produce: a tenet about where build output goes governs the build configuration, because output never appears in a diff or a footprint.
+- **`kind` says which artefacts a tenet governs.** A tenet whose kinds don't include `design` says nothing about designs; most tenets about files say `code` or `plan`.
+- **`paths` narrows only artefacts that have paths:** for code and tests, the files the change touches; for a plan, the paths it says it will touch, matched as names, whether or not the files exist yet. For a design, a decomposition and other artefacts without paths, `paths` is not consulted, and the kind and the other axes decide.
+- **A tenet's paths name the files it governs**, never the files they produce: a tenet about where build output goes governs the build configuration, because output never appears in a change or a plan.
 
 - **Pack and tenet:** a field the tenet's `applies` gives replaces the pack's field of the same name, and must be narrower where the pack gives one: its kinds are among the pack's, and each system dimension's values are among the pack's for that dimension. A field the tenet leaves out keeps the pack's.
 - **`lang` takes canonical language names:** a language's full name, lowercase, as GitHub Linguist names it: `rust`, `typescript`, `javascript`, `c++`, `c#`. Values match exactly, so a pack and a repository must spell a language the same way. Any such name is accepted; the usual abbreviations (`ts`, `js`, `py`, `cpp`…) are refused, since they are how the name gets missed.
