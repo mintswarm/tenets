@@ -22,7 +22,7 @@ permissions:
   contents: read
 
 env:
-  MINTSWARM_REV: d3595fa5dd56522c17845ec83ffea409d24dec63
+  MINTSWARM_REV: 8af5fc35984862d0f9566040064dd9aab5967c7c
 
 jobs:
   validate:

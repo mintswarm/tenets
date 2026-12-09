@@ -1,0 +1,26 @@
+id: "cpp"
+name: "C++"
+description: "Modern C++ after the C++ Core Guidelines, restated and clustered: resource ownership, type and bounds safety, interfaces and concurrency, checked by clang-tidy and formatted by clang-format."
+applies:
+  kind: ["design", "plan", "code", "test"]
+  system: { lang: ["c++"] }
+  paths: ["**/*.cpp", "**/*.cc", "**/*.cxx", "**/*.c++", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.h++", "**/*.h", "**/*.ipp", "**/*.inl", "**/*.tpp", "**/*.ixx", "**/*.cppm", ".clang-tidy", ".clang-format"]
+parameters:
+  - { name: "compile_commands_dir", type: "string", default: "." }
+  - { name: "exceptions", type: "boolean", default: true }
+  - { name: "standard", type: "integer", default: 20 }
+context:
+  - "The tenets restate C++ Core Guidelines rules in their own words and cite them by id; the guidelines are at https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines."
+  - "The code is C++{{ standard }}; clang-tidy reads the compilation database {{ compile_commands_dir }}/compile_commands.json."
+tools:
+  - { id: "clang-tidy", package: { binary: "run-clang-tidy" }, with: [{ cargo: "clang-tidy-sarif" }], minimum: "20" }
+  - { id: "clang-format", package: { binary: "clang-format" } }
+gates:
+  - id: "clang-tidy"
+    run: "run-clang-tidy -quiet -p {{ compile_commands_dir }} -checks='bugprone-dangling-handle,bugprone-easily-swappable-parameters,bugprone-exception-escape,bugprone-narrowing-conversions,bugprone-return-const-ref-from-parameter,bugprone-unused-raii,bugprone-unused-return-value,clang-diagnostic-dangling,clang-diagnostic-dangling-gsl,clang-diagnostic-return-stack-address,cppcoreguidelines-avoid-c-arrays,cppcoreguidelines-avoid-capturing-lambda-coroutines,cppcoreguidelines-avoid-goto,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-avoid-reference-coroutine-parameters,cppcoreguidelines-init-variables,cppcoreguidelines-interfaces-global-init,cppcoreguidelines-macro-to-enum,cppcoreguidelines-macro-usage,cppcoreguidelines-misleading-capture-default-by-value,cppcoreguidelines-missing-std-forward,cppcoreguidelines-no-malloc,cppcoreguidelines-no-suspend-with-lock,cppcoreguidelines-noexcept-destructor,cppcoreguidelines-noexcept-move-operations,cppcoreguidelines-noexcept-swap,cppcoreguidelines-owning-memory,cppcoreguidelines-prefer-member-initializer,cppcoreguidelines-pro-bounds-array-to-pointer-decay,cppcoreguidelines-pro-bounds-pointer-arithmetic,cppcoreguidelines-pro-type-const-cast,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-pro-type-reinterpret-cast,cppcoreguidelines-pro-type-static-cast-downcast,cppcoreguidelines-pro-type-union-access,cppcoreguidelines-pro-type-vararg,cppcoreguidelines-rvalue-reference-param-not-moved,cppcoreguidelines-slicing,cppcoreguidelines-special-member-functions,cppcoreguidelines-use-default-member-init,cppcoreguidelines-virtual-class-destructor,google-build-namespaces,google-global-names-in-headers,google-readability-casting,hicpp-exception-baseclass,misc-const-correctness,misc-definitions-in-headers,misc-include-cleaner,misc-throw-by-value-catch-by-reference,modernize-make-shared,modernize-make-unique,modernize-use-nullptr,modernize-use-override,modernize-use-using,performance-unnecessary-value-param,readability-make-member-function-const' | clang-tidy-sarif"
+    output: "sarif"
+    uses: ["clang-tidy"]
+  - id: "clang-format"
+    run: "git ls-files -z -- '*.cpp' '*.cc' '*.cxx' '*.c++' '*.hpp' '*.hh' '*.hxx' '*.h++' '*.h' '*.ipp' '*.inl' '*.tpp' '*.ixx' '*.cppm' | xargs -0 -r clang-format --dry-run -Werror; s=$?; [ \"$s\" -eq 123 ] && exit 1; exit \"$s\""
+    output: "text"
+    uses: ["clang-format"]
