@@ -87,6 +87,7 @@ parameters:
 ```
 
 - `derive` is an ordered list of sources. Each one names a file, its format (`toml`, `yaml`, `json`, `ini`) and a key path. The first source that exists and has the key gives the value.
+- Statements, context lines, and gate commands and report paths may use `{{ name }}`. In a gate, the value is substituted as one shell-quoted word, so a gate can follow where the repository's build writes its output.
 - `default` applies when no source has the value. For a tool setting it is the tool's own default, so the parameter reflects what the tool actually does.
 - A parameter without `derive` is one the repository records nowhere else. Its value is set in the repository's pack reference, or the `default` applies.
 - A repository that sets a value for a derivable parameter in its pack reference fails the pack check. The file is the single source.
@@ -142,6 +143,10 @@ refines: "@mintswarm/tenets:<pack>/<slug>"   # optional: a more general tenet th
 check:                                   # optional
   gate: "clippy"                         # a gate of the pack
   rules: ["clippy::unwrap_used"]         # SARIF ruleIds that map to this tenet
+when:                                    # optional: conditions on the pack's parameters, all of which must hold
+  exceptions: false                      # a value
+  standard: { min: 20 }                  # inclusive min and max bounds, for an integer
+  mode: ["strict", "pedantic"]           # one of these values
 ```
 
 Sections, in this order:
@@ -162,4 +167,5 @@ A tenet applies to a piece of work when it matches on each of the three axes (ki
 - **Pack and tenet:** a field the tenet's `applies` gives replaces the pack's field of the same name, and must be narrower where the pack gives one: its kinds are among the pack's, and each system dimension's values are among the pack's for that dimension. A field the tenet leaves out keeps the pack's.
 - **`lang` takes canonical language names:** a language's full name, lowercase, as GitHub Linguist names it: `rust`, `typescript`, `javascript`, `c++`, `c#`. Values match exactly, so a pack and a repository must spell a language the same way. Any such name is accepted; the usual abbreviations (`ts`, `js`, `py`, `cpp`…) are refused, since they are how the name gets missed.
 - **An axis given nowhere** matches anything.
+- **`when` follows the repository's choices, not the work's place.** A tenet with `when` applies only where every condition holds for the pack's parameter values as resolved for the repository: an error model (exceptions or return values), a library in use, a language version. Conditions name declared parameters, with values of their types and among their choices; bounds are for integers only. Two tenets for two variants of one choice (`exceptions: true` and `exceptions: false`) are how a pack states a rule whose content depends on it.
 - **Still open:** how target-system values match (exact, hierarchical or wildcard), and how the profiles of a cross-cutting work item combine.
