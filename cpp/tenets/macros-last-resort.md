@@ -13,7 +13,7 @@ Macros ignore scope, types and namespaces, and a function-like macro evaluates i
 
 ## Implications
 
-Covers [ES.30](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-macros), [ES.31](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-macros2), [ES.33](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-macros3) and [Enum.1](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#renum-macro). A macro that remains has a long, upper-case, unique name.
+Covers [ES.30](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-macros), [ES.31](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-macros2), [ES.33](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-macros3) and [Enum.1](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#renum-macro). A macro that remains has a unique, prefixed name that can't clash with another library's.
 
 ## Compliant
 

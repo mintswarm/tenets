@@ -17,7 +17,7 @@ Covers [ES.48](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-
 
 ## Exceptions
 
-`reinterpret_cast` at a boundary that requires it (a C API's `void*` callback context, memory-mapped hardware), with a comment saying why.
+`reinterpret_cast` where nothing else can express it (memory-mapped hardware addresses, an OS API that hands out pointers as integers), with a comment saying why; a `void*` context goes back to its type with `static_cast`.
 
 ## Compliant
 

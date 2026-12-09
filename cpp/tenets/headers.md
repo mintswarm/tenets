@@ -5,7 +5,7 @@ strength: "should"
 applies: { kind: ["code", "test"] }
 check:
   gate: "clang-tidy"
-  rules: ["google-build-namespaces", "google-global-names-in-headers", "misc-definitions-in-headers", "misc-include-cleaner"]
+  rules: ["cert-dcl59-cpp", "fuchsia-header-anon-namespaces", "google-build-namespaces", "google-global-names-in-headers", "misc-definitions-in-headers", "misc-include-cleaner"]
 ---
 ## Rationale
 

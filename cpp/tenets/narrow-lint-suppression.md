@@ -11,8 +11,8 @@ A named, local suppression says which check is wrong here and why; a blanket one
 ## Compliant
 
 - ```cpp
-  // The C API's callback context is the Session we registered.
-  auto* session = reinterpret_cast<Session*>(context);  // NOLINT(cppcoreguidelines-pro-type-reinterpret-cast)
+  // The UART's registers are memory-mapped at a fixed address.
+  auto* uart = reinterpret_cast<volatile UartRegisters*>(0x4000'0000);  // NOLINT(cppcoreguidelines-pro-type-reinterpret-cast)
   ```
 
 ## Contradicting
