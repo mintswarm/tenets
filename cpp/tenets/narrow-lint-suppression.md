@@ -10,10 +10,10 @@ A named, local suppression says which check is wrong here and why; a blanket one
 
 ## Compliant
 
-- ```cpp
-  // The UART's registers are memory-mapped at a fixed address.
-  auto* uart = reinterpret_cast<volatile UartRegisters*>(0x4000'0000);  // NOLINT(cppcoreguidelines-pro-type-reinterpret-cast)
-  ```
+```cpp
+// The UART's registers are memory-mapped at a fixed address.
+auto* uart = reinterpret_cast<volatile UartRegisters*>(0x4000'0000);  // NOLINT(cppcoreguidelines-pro-type-reinterpret-cast)
+```
 
 ## Contradicting
 

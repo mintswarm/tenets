@@ -17,14 +17,14 @@ Covers [ES.46](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-
 
 ## Compliant
 
-- ```cpp
-  if (size > std::numeric_limits<std::uint16_t>::max()) return Error::too_large;
-  const auto length = static_cast<std::uint16_t>(size);
-  ```
+```cpp
+if (size > std::numeric_limits<std::uint16_t>::max()) return Error::too_large;
+const auto length = static_cast<std::uint16_t>(size);
+```
 
 ## Contradicting
 
-- ```cpp
-  int count = items.size();
-  int whole = ratio * 100.0;
-  ```
+```cpp
+int count = items.size();
+int whole = ratio * 100.0;
+```

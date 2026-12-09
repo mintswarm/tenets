@@ -17,14 +17,15 @@ Covers [F.52](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-re
 
 ## Compliant
 
-- ```cpp
-  pool.submit([job = std::move(job)]() mutable { job.run(); });
-  std::ranges::for_each(items, [&](const Item& i) { total += i.size; });
-  ```
+```cpp
+pool.submit([job = std::move(job)]() mutable { job.run(); });
+std::ranges::for_each(items, [&](const Item& i) { total += i.size; });
+```
 
 ## Contradicting
 
-- ```cpp
-  timer.on_fire([=] { refresh(); });         // captures this, not a copy
-  ```
+```cpp
+timer.on_fire([=] { refresh(); });         // captures this, not a copy
+```
+
 - `pool.submit([&] { job.run(); })`: a reference capture in a task that runs after the function returns.

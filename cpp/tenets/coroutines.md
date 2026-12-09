@@ -18,13 +18,13 @@ Covers [CP.51](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rcor
 
 ## Compliant
 
-- ```cpp
-  task<void> upload(std::string path, std::vector<std::byte> data) { co_await store(path, data); }
-  ```
+```cpp
+task<void> upload(std::string path, std::vector<std::byte> data) { co_await store(path, data); }
+```
 
 ## Contradicting
 
-- ```cpp
-  task<void> upload(const std::string& path) { co_await store(path); }
-  task<void> flush() { std::lock_guard<std::mutex> lock{mutex_}; co_await sink_.write(buffer_); }
-  ```
+```cpp
+task<void> upload(const std::string& path) { co_await store(path); }
+task<void> flush() { std::lock_guard<std::mutex> lock{mutex_}; co_await sink_.write(buffer_); }
+```

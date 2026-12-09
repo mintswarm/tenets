@@ -17,17 +17,17 @@ Covers [SF.2](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rs-in
 
 ## Compliant
 
-- ```cpp path=include/app/greet.hpp
-  #pragma once
-  #include <string>
-  #include <string_view>
-  namespace app { std::string greet(std::string_view name); }
-  ```
+```cpp path=include/app/greet.hpp
+#pragma once
+#include <string>
+#include <string_view>
+namespace app { std::string greet(std::string_view name); }
+```
 
 ## Contradicting
 
-- ```cpp path=include/app/counter.hpp
-  using namespace std;
-  int counter = 0;
-  namespace { void helper() {} }
-  ```
+```cpp path=include/app/counter.hpp
+using namespace std;
+int counter = 0;
+namespace { void helper() {} }
+```

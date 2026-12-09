@@ -21,15 +21,15 @@ Calling an existing C variadic API from inside a typed wrapper, and the implemen
 
 ## Compliant
 
-- ```cpp
-  const std::variant<int, std::string> value = 42;
-  template <typename... Args> void log(std::format_string<Args...> fmt, Args&&... args);
-  ```
+```cpp
+const std::variant<int, std::string> value = 42;
+template <typename... Args> void log(std::format_string<Args...> fmt, Args&&... args);
+```
 
 ## Contradicting
 
-- ```cpp
-  union Value { int i; float f; };
-  float as_float(Value v) { return v.f; }
-  std::printf("%d items", count);
-  ```
+```cpp
+union Value { int i; float f; };
+float as_float(Value v) { return v.f; }
+std::printf("%d items", count);
+```

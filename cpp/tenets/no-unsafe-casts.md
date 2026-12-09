@@ -21,14 +21,14 @@ Covers [ES.48](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-
 
 ## Compliant
 
-- ```cpp
-  const auto index = static_cast<std::size_t>(offset);
-  const auto bits = std::bit_cast<std::uint32_t>(value);
-  ```
+```cpp
+const auto index = static_cast<std::size_t>(offset);
+const auto bits = std::bit_cast<std::uint32_t>(value);
+```
 
 ## Contradicting
 
-- ```cpp
-  int index = (int)offset;
-  auto* header = reinterpret_cast<Header*>(buffer);
-  ```
+```cpp
+int index = (int)offset;
+auto* header = reinterpret_cast<Header*>(buffer);
+```

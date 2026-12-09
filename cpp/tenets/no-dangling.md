@@ -17,13 +17,13 @@ Covers [F.43](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-da
 
 ## Compliant
 
-- ```cpp
-  std::string greeting(std::string_view name) { return "hello, " + std::string(name); }
-  ```
+```cpp
+std::string greeting(std::string_view name) { return "hello, " + std::string(name); }
+```
 
 ## Contradicting
 
-- ```cpp
-  const std::string& greeting(const std::string& name) { std::string s = "hello, " + name; return s; }
-  std::string_view label = make_label();   // the temporary string dies at the semicolon
-  ```
+```cpp
+const std::string& greeting(const std::string& name) { std::string s = "hello, " + name; return s; }
+std::string_view label = make_label();   // the temporary string dies at the semicolon
+```

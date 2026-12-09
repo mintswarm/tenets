@@ -17,21 +17,21 @@ Covers [C.36](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rc-dt
 
 ## Compliant
 
-- ```cpp
-  class Buffer {
-  public:
-      ~Buffer();
-      Buffer(const Buffer& other);
-      Buffer& operator=(const Buffer& other);
-      Buffer(Buffer&& other) noexcept;
-      Buffer& operator=(Buffer&& other) noexcept;
-      friend void swap(Buffer& a, Buffer& b) noexcept;
-  };
-  ```
+```cpp
+class Buffer {
+public:
+    ~Buffer();
+    Buffer(const Buffer& other);
+    Buffer& operator=(const Buffer& other);
+    Buffer(Buffer&& other) noexcept;
+    Buffer& operator=(Buffer&& other) noexcept;
+    friend void swap(Buffer& a, Buffer& b) noexcept;
+};
+```
 
 ## Contradicting
 
-- ```cpp
-  Buffer(Buffer&& other);
-  ~Connection() { if (!flush()) throw FlushError{}; }
-  ```
+```cpp
+Buffer(Buffer&& other);
+~Connection() { if (!flush()) throw FlushError{}; }
+```

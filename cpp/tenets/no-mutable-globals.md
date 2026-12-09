@@ -17,14 +17,14 @@ Covers [I.2](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ri-glo
 
 ## Compliant
 
-- ```cpp
-  constexpr std::string_view default_host = "localhost";
-  const Registry& registry() { static const Registry r = load_registry(); return r; }
-  ```
+```cpp
+constexpr std::string_view default_host = "localhost";
+const Registry& registry() { static const Registry r = load_registry(); return r; }
+```
 
 ## Contradicting
 
-- ```cpp
-  int request_count = 0;
-  Registry global_registry = load_registry();
-  ```
+```cpp
+int request_count = 0;
+Registry global_registry = load_registry();
+```

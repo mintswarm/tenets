@@ -17,14 +17,15 @@ Covers [I.1](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ri-exp
 
 ## Compliant
 
-- ```cpp
-  void resize(Width w, Height h);
-  void open(const std::filesystem::path& path, OpenMode mode);
-  ```
+```cpp
+void resize(Width w, Height h);
+void open(const std::filesystem::path& path, OpenMode mode);
+```
 
 ## Contradicting
 
-- ```cpp
-  void resize(int width, int height) { /* … */ }
-  ```
+```cpp
+void resize(int width, int height) { /* … */ }
+```
+
 - `void open(const char* path, bool create, bool truncate, void* user_data)`: flags whose meaning is invisible at the call.

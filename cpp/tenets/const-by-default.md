@@ -17,15 +17,15 @@ Covers [Con.1](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rcon
 
 ## Compliant
 
-- ```cpp
-  const auto config = load_config(path);
-  std::size_t size() const noexcept { return size_; }
-  constexpr std::size_t page_size = 4096;
-  ```
+```cpp
+const auto config = load_config(path);
+std::size_t size() const noexcept { return size_; }
+constexpr std::size_t page_size = 4096;
+```
 
 ## Contradicting
 
-- ```cpp
-  Config config = load_config(path);   // never modified
-  std::size_t size() { return size_; }
-  ```
+```cpp
+Config config = load_config(path);   // never modified
+std::size_t size() { return size_; }
+```

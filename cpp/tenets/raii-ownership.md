@@ -21,24 +21,26 @@ The implementation of an owning type itself, and calls into C APIs that hand bac
 
 ## Compliant
 
-- ```cpp
-  auto widget = std::make_unique<Widget>(config);
-  std::vector<std::byte> buffer(size);
-  socket.read(buffer);
-  ```
-- ```cpp
-  std::ifstream file{path};
-  file >> header;
-  const std::scoped_lock lock{mutex_};
-  ```
+```cpp
+auto widget = std::make_unique<Widget>(config);
+std::vector<std::byte> buffer(size);
+socket.read(buffer);
+```
+
+```cpp
+std::ifstream file{path};
+file >> header;
+const std::scoped_lock lock{mutex_};
+```
 
 ## Contradicting
 
-- ```cpp
-  Widget* widget = new Widget(config);
-  use(*widget);
-  delete widget;
-  ```
-- ```cpp
-  auto* buffer = static_cast<char*>(std::malloc(size));
-  ```
+```cpp
+Widget* widget = new Widget(config);
+use(*widget);
+delete widget;
+```
+
+```cpp
+auto* buffer = static_cast<char*>(std::malloc(size));
+```

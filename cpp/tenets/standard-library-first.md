@@ -18,14 +18,15 @@ A measured performance need the standard component can't meet, recorded with the
 
 ## Compliant
 
-- ```cpp
-  const auto it = std::ranges::find_if(users, [&](const User& u) { return u.id == id; });
-  std::optional<User> find_user(UserId id);
-  ```
+```cpp
+const auto it = std::ranges::find_if(users, [&](const User& u) { return u.id == id; });
+std::optional<User> find_user(UserId id);
+```
 
 ## Contradicting
 
 - A hand-written linked list where `std::vector` would do.
-- ```cpp
-  int find_index(UserId id);   // -1 means "not found"
-  ```
+
+```cpp
+int find_index(UserId id);   // -1 means "not found"
+```

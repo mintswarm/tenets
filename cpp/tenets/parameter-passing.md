@@ -21,16 +21,17 @@ In-out parameters (`T&`) for objects the function genuinely modifies, such as a 
 
 ## Compliant
 
-- ```cpp
-  struct Parsed { Header header; std::size_t consumed; };
-  Parsed parse(std::span<const std::byte> input);
-  void set_name(std::string name) { name_ = std::move(name); }
-  ```
+```cpp
+struct Parsed { Header header; std::size_t consumed; };
+Parsed parse(std::span<const std::byte> input);
+void set_name(std::string name) { name_ = std::move(name); }
+```
 
 ## Contradicting
 
-- ```cpp
-  void log(std::string message) { std::cout << message; }   // only reads the message
-  void take(Widget&& w) { widgets_.push_back(w); }
-  ```
+```cpp
+void log(std::string message) { std::cout << message; }   // only reads the message
+void take(Widget&& w) { widgets_.push_back(w); }
+```
+
 - `bool parse(const std::vector<std::byte>& input, Header& header, std::size_t& consumed)`: results returned through out parameters.

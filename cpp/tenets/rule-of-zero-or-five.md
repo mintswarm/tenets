@@ -17,30 +17,31 @@ Most classes hold members that already handle copying and destruction, and defin
 
 ## Compliant
 
-- ```cpp
-  struct Config {
-      std::string name;
-      std::vector<int> ports;
-  };
-  ```
-- ```cpp
-  class Handle {
-  public:
-      ~Handle();
-      Handle(const Handle&) = delete;
-      Handle& operator=(const Handle&) = delete;
-      Handle(Handle&&) noexcept;
-      Handle& operator=(Handle&&) noexcept;
-  };
-  ```
+```cpp
+struct Config {
+    std::string name;
+    std::vector<int> ports;
+};
+```
+
+```cpp
+class Handle {
+public:
+    ~Handle();
+    Handle(const Handle&) = delete;
+    Handle& operator=(const Handle&) = delete;
+    Handle(Handle&&) noexcept;
+    Handle& operator=(Handle&&) noexcept;
+};
+```
 
 ## Contradicting
 
-- ```cpp
-  class Buffer {
-  public:
-      ~Buffer() { delete[] data_; }
-  private:
-      char* data_;
-  };
-  ```
+```cpp
+class Buffer {
+public:
+    ~Buffer() { delete[] data_; }
+private:
+    char* data_;
+};
+```

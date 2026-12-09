@@ -155,7 +155,7 @@ Sections, in this order:
 - `## Rationale`: why it holds.
 - `## Implications`: what following it costs or requires.
 - `## Exceptions`: cases it doesn't cover. Omitted when there are none.
-- `## Compliant` and `## Contradicting`: facts. Each is a list item, with an optional fenced example underneath. A fenced example's info string is its language, then `path=<path>` when the path matters. When the tenet has a check, the check must flag every contradicting example and pass every compliant one.
+- `## Compliant` and `## Contradicting`: facts. Each is a fenced example, not wrapped in a list item, or a list item where prose says it better. A fenced example's info string is its language, then `path=<path>` when the path matters. When the tenet has a check, the check must flag every contradicting example and pass every compliant one.
 
 ## Applicability
 

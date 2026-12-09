@@ -17,20 +17,21 @@ Covers [ES.20](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-
 
 ## Compliant
 
-- ```cpp
-  struct Retry {
-      int attempts = 3;
-      std::chrono::milliseconds delay{100};
-  };
-  const int count = parse_count(input);
-  ```
+```cpp
+struct Retry {
+    int attempts = 3;
+    std::chrono::milliseconds delay{100};
+};
+const int count = parse_count(input);
+```
 
 ## Contradicting
 
-- ```cpp
-  int count;
-  if (ready) count = parse_count(input);
-  ```
-- ```cpp
-  Retry::Retry() { attempts = 3; }
-  ```
+```cpp
+int count;
+if (ready) count = parse_count(input);
+```
+
+```cpp
+Retry::Retry() { attempts = 3; }
+```

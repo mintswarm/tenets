@@ -18,15 +18,16 @@ Covers [E.27](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#re-no
 
 ## Compliant
 
-- ```cpp
-  [[nodiscard]] std::expected<Config, ParseError> parse_config(std::string_view text);
-  ```
+```cpp
+[[nodiscard]] std::expected<Config, ParseError> parse_config(std::string_view text);
+```
 
 ## Contradicting
 
-- ```cpp
-  std::expected<Config, ParseError> parse_config(std::string_view text);   // no [[nodiscard]]
-  parse_config(text);                                                      // the error is dropped
-  ```
+```cpp
+std::expected<Config, ParseError> parse_config(std::string_view text);   // no [[nodiscard]]
+parse_config(text);                                                      // the error is dropped
+```
+
 - `bool parse_config(std::string_view text, Config& out)` whose result call sites ignore.
 - `errno = EINVAL;`: failure reported through global state.

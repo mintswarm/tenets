@@ -17,19 +17,21 @@ Covers [CP.2](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rconc
 
 ## Compliant
 
-- ```cpp
-  const std::scoped_lock lock{from.mutex, to.mutex};
-  ```
-- ```cpp
-  std::unique_lock lock{mutex_};
-  ready_.wait(lock, [&] { return !queue_.empty(); });
-  ```
+```cpp
+const std::scoped_lock lock{from.mutex, to.mutex};
+```
+
+```cpp
+std::unique_lock lock{mutex_};
+ready_.wait(lock, [&] { return !queue_.empty(); });
+```
 
 ## Contradicting
 
-- ```cpp
-  std::lock_guard<std::mutex>{mutex_};        // destroyed at once: locks only for this statement
-  update();                                   // runs unlocked
-  ```
+```cpp
+std::lock_guard<std::mutex>{mutex_};        // destroyed at once: locks only for this statement
+update();                                   // runs unlocked
+```
+
 - `mutex_.lock(); update(); mutex_.unlock();`: a lock released by hand.
 - `volatile bool done` used as a flag between threads.

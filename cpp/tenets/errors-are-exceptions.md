@@ -18,15 +18,16 @@ Covers [E.1](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#re-des
 
 ## Compliant
 
-- ```cpp
-  Config parse_config(std::string_view text);   // throws ParseError, derived from std::runtime_error
-  try { run(); } catch (const std::exception& e) { report(e); }
-  ```
+```cpp
+Config parse_config(std::string_view text);   // throws ParseError, derived from std::runtime_error
+try { run(); } catch (const std::exception& e) { report(e); }
+```
 
 ## Contradicting
 
-- ```cpp
-  throw "connection lost";
-  catch (std::exception e) { }
-  ```
+```cpp
+throw "connection lost";
+catch (std::exception e) { }
+```
+
 - `int parse_config(std::string_view text, Config& out)` returning an error code.

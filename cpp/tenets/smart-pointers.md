@@ -17,16 +17,17 @@ Covers [R.20](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-ow
 
 ## Compliant
 
-- ```cpp
-  void render(const Scene& scene);                     // uses it, owns nothing
-  void adopt(std::unique_ptr<Node> child);             // takes ownership
-  auto node = std::make_unique<Node>("root");
-  ```
+```cpp
+void render(const Scene& scene);                     // uses it, owns nothing
+void adopt(std::unique_ptr<Node> child);             // takes ownership
+auto node = std::make_unique<Node>("root");
+```
 
 ## Contradicting
 
-- ```cpp
-  auto node = std::unique_ptr<Node>(new Node("root"));
-  auto scene = std::shared_ptr<Scene>(new Scene());
-  ```
+```cpp
+auto node = std::unique_ptr<Node>(new Node("root"));
+auto scene = std::shared_ptr<Scene>(new Scene());
+```
+
 - `void render(const std::shared_ptr<Scene>& scene)` for a function that only reads the scene.

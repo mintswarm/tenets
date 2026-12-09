@@ -17,16 +17,17 @@ Covers [ES.27](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-
 
 ## Compliant
 
-- ```cpp
-  int checksum(std::span<const std::byte> data);
-  const std::array<int, 4> counts{1, 2, 3, 4};
-  for (const auto& entry : entries) total += entry.size;
-  ```
+```cpp
+int checksum(std::span<const std::byte> data);
+const std::array<int, 4> counts{1, 2, 3, 4};
+for (const auto& entry : entries) total += entry.size;
+```
 
 ## Contradicting
 
-- ```cpp
-  int counts[4];
-  for (auto* p = first; p != first + n; ++p) total += *p;
-  ```
+```cpp
+int counts[4];
+for (auto* p = first; p != first + n; ++p) total += *p;
+```
+
 - `int checksum(const std::byte* data, std::size_t size)`: a pointer and a length as two parameters.

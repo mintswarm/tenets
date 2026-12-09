@@ -17,16 +17,17 @@ Covers [ES.47](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-
 
 ## Compliant
 
-- ```cpp
-  enum class Colour { red, green };
-  using Handler = std::function<void(int)>;
-  Widget* w = nullptr;
-  ```
+```cpp
+enum class Colour { red, green };
+using Handler = std::function<void(int)>;
+Widget* w = nullptr;
+```
 
 ## Contradicting
 
-- ```cpp
-  typedef std::function<void(int)> Handler;
-  Widget* w = NULL;
-  ```
+```cpp
+typedef std::function<void(int)> Handler;
+Widget* w = NULL;
+```
+
 - `enum Colour { red, green };`: a plain enum (no clang-tidy 20 check catches it).

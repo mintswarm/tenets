@@ -17,14 +17,14 @@ Covers [ES.30](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-
 
 ## Compliant
 
-- ```cpp
-  constexpr std::size_t max_retries = 5;
-  constexpr int square(int x) { return x * x; }
-  ```
+```cpp
+constexpr std::size_t max_retries = 5;
+constexpr int square(int x) { return x * x; }
+```
 
 ## Contradicting
 
-- ```cpp
-  #define MAX_RETRIES 5
-  #define SQUARE(x) ((x) * (x))
-  ```
+```cpp
+#define MAX_RETRIES 5
+#define SQUARE(x) ((x) * (x))
+```

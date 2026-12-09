@@ -17,33 +17,33 @@ Covers [C.35](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rc-dt
 
 ## Compliant
 
-- ```cpp
-  class Shape {
-  public:
-      virtual ~Shape() = default;
-      Shape(const Shape&) = delete;
-      Shape& operator=(const Shape&) = delete;
-      Shape(Shape&&) = delete;
-      Shape& operator=(Shape&&) = delete;
-      virtual double area() const = 0;
-  protected:
-      Shape() = default;
-  };
-  class Circle final : public Shape {
-  public:
-      double area() const override;
-  };
-  ```
+```cpp
+class Shape {
+public:
+    virtual ~Shape() = default;
+    Shape(const Shape&) = delete;
+    Shape& operator=(const Shape&) = delete;
+    Shape(Shape&&) = delete;
+    Shape& operator=(Shape&&) = delete;
+    virtual double area() const = 0;
+protected:
+    Shape() = default;
+};
+class Circle final : public Shape {
+public:
+    double area() const override;
+};
+```
 
 ## Contradicting
 
-- ```cpp
-  class Shape {
-  public:
-      virtual double area() const = 0;
-  };
-  class Circle : public Shape {
-  public:
-      virtual double area() const;
-  };
-  ```
+```cpp
+class Shape {
+public:
+    virtual double area() const = 0;
+};
+class Circle : public Shape {
+public:
+    virtual double area() const;
+};
+```

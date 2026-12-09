@@ -15,13 +15,13 @@ Covers [T.10](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rt-co
 
 ## Compliant
 
-- ```cpp
-  template <std::integral T> T gcd(T a, T b);
-  void sort_all(std::ranges::random_access_range auto& r);
-  ```
+```cpp
+template <std::integral T> T gcd(T a, T b);
+void sort_all(std::ranges::random_access_range auto& r);
+```
 
 ## Contradicting
 
-- ```cpp
-  template <typename T> T gcd(T a, T b);
-  ```
+```cpp
+template <typename T> T gcd(T a, T b);
+```
