@@ -5,7 +5,7 @@ strength: "should"
 applies: { kind: ["code", "test"] }
 check:
   gate: "clang-tidy"
-  rules: ["google-readability-casting", "cppcoreguidelines-pro-type-cstyle-cast", "cppcoreguidelines-pro-type-reinterpret-cast", "cppcoreguidelines-pro-type-const-cast", "cppcoreguidelines-pro-type-static-cast-downcast"]
+  rules: ["cppcoreguidelines-pro-type-const-cast", "cppcoreguidelines-pro-type-cstyle-cast", "cppcoreguidelines-pro-type-reinterpret-cast", "cppcoreguidelines-pro-type-static-cast-downcast", "google-readability-casting"]
 ---
 ## Rationale
 

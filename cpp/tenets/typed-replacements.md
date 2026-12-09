@@ -5,7 +5,7 @@ strength: "should"
 applies: { kind: ["code", "test"] }
 check:
   gate: "clang-tidy"
-  rules: ["modernize-use-nullptr", "modernize-use-using"]
+  rules: ["hicpp-use-nullptr", "modernize-use-nullptr", "modernize-use-using"]
 ---
 ## Rationale
 

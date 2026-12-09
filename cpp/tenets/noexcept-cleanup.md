@@ -5,7 +5,7 @@ strength: "should"
 applies: { kind: ["code", "test"] }
 check:
   gate: "clang-tidy"
-  rules: ["cppcoreguidelines-noexcept-destructor", "cppcoreguidelines-noexcept-move-operations", "cppcoreguidelines-noexcept-swap", "bugprone-exception-escape"]
+  rules: ["bugprone-exception-escape", "cppcoreguidelines-noexcept-destructor", "cppcoreguidelines-noexcept-move-operations", "cppcoreguidelines-noexcept-swap"]
 ---
 ## Rationale
 

@@ -5,7 +5,7 @@ strength: "should"
 applies: { kind: ["code", "test"] }
 check:
   gate: "clang-tidy"
-  rules: ["cppcoreguidelines-macro-usage", "cppcoreguidelines-macro-to-enum"]
+  rules: ["cppcoreguidelines-macro-to-enum", "cppcoreguidelines-macro-usage"]
 ---
 ## Rationale
 
@@ -13,7 +13,7 @@ Macros ignore scope, types and namespaces, and a function-like macro evaluates i
 
 ## Implications
 
-Covers [ES.30](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-macros), [ES.31](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-macros2), [ES.33](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-macros3) and [Enum.1](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#renum-macro).
+Covers [ES.30](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-macros), [ES.31](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-macros2), [ES.33](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-macros3) and [Enum.1](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#renum-macro). A macro that remains has a long, upper-case, unique name.
 
 ## Compliant
 

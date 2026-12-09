@@ -5,7 +5,7 @@ strength: "should"
 applies: { kind: ["design", "plan", "code", "test"] }
 check:
   gate: "clang-tidy"
-  rules: ["cppcoreguidelines-rvalue-reference-param-not-moved", "cppcoreguidelines-missing-std-forward", "performance-unnecessary-value-param"]
+  rules: ["cppcoreguidelines-missing-std-forward", "cppcoreguidelines-rvalue-reference-param-not-moved", "performance-unnecessary-value-param"]
 ---
 ## Rationale
 
@@ -13,11 +13,11 @@ The parameter's type tells the reader what the function does with the argument. 
 
 ## Implications
 
-Covers [F.15](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-conventional), [F.16](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-in), [F.17](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-inout), [F.18](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-consume), [F.19](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-forward), [F.20](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-out) and [F.21](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-out-multi). "Cheap to copy" means a few machine words, such as an `int`, a `std::string_view` or a small aggregate.
+Covers [F.15](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-conventional), [F.16](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-in), [F.17](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-inout), [F.18](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-consume), [F.19](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-forward), [F.20](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-out) and [F.21](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-out-multi). "Cheap to copy" means a few machine words, such as an `int`, a `std::string_view` or a small aggregate. An expensive type taken by value and only read is what the unnecessary-value-parameter check reports ([F.16](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-in)).
 
 ## Exceptions
 
-In-out parameters (`T&`) for objects the function genuinely modifies, such as a buffer it appends to.
+In-out parameters (`T&`) for objects the function genuinely modifies, such as a buffer it appends to; and coroutine parameters, which are taken by value (see coroutines).
 
 ## Compliant
 

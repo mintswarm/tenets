@@ -18,7 +18,7 @@ Covers [F.52](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-re
 ## Compliant
 
 - ```cpp
-  pool.submit([job = std::move(job)] { job.run(); });
+  pool.submit([job = std::move(job)]() mutable { job.run(); });
   std::ranges::for_each(items, [&](const Item& i) { total += i.size; });
   ```
 

@@ -1,6 +1,6 @@
 ---
 id: "@mintswarm/tenets:cpp/standard-library-first"
-statement: "Use the standard library before writing an equivalent: std::vector as the default container, algorithms and ranges over hand-written loops, std::string_view for read-only strings, std::optional for maybe-values."
+statement: "Use the standard library before writing an equivalent: std::vector as the default container, algorithms over hand-written index or iterator loops, std::string_view for read-only strings, std::optional for maybe-values."
 strength: "should"
 applies: { kind: ["design", "plan", "code", "test"] }
 ---
@@ -27,5 +27,5 @@ A measured performance need the standard component can't meet, recorded with the
 
 - A hand-written linked list where `std::vector` would do.
 - ```cpp
-  User* find_user(UserId id);   // nullptr means "not found", ownership unclear
+  int find_index(UserId id);   // -1 means "not found"
   ```

@@ -5,7 +5,7 @@ strength: "should"
 applies: { kind: ["code", "test"] }
 check:
   gate: "clang-tidy"
-  rules: ["cppcoreguidelines-pro-bounds-pointer-arithmetic", "cppcoreguidelines-pro-bounds-array-to-pointer-decay", "cppcoreguidelines-avoid-c-arrays", "modernize-avoid-c-arrays"]
+  rules: ["cppcoreguidelines-avoid-c-arrays", "cppcoreguidelines-pro-bounds-array-to-pointer-decay", "cppcoreguidelines-pro-bounds-pointer-arithmetic"]
 ---
 ## Rationale
 
@@ -19,7 +19,7 @@ Covers [ES.27](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-
 
 - ```cpp
   int checksum(std::span<const std::byte> data);
-  std::array<int, 4> counts{};
+  const std::array<int, 4> counts{1, 2, 3, 4};
   for (const auto& entry : entries) total += entry.size;
   ```
 

@@ -1,11 +1,11 @@
 ---
 id: "@mintswarm/tenets:cpp/class-hierarchies"
-statement: "A polymorphic base has a public virtual or a protected non-virtual destructor, suppresses public copying, and overriding functions say override or final, never a redundant virtual."
+statement: "A polymorphic base has a public virtual or a protected non-virtual destructor, suppresses public copying, overriding functions say override or final, never a redundant virtual, and no object is sliced by copying it into a base value."
 strength: "should"
 applies: { kind: ["code", "test"] }
 check:
   gate: "clang-tidy"
-  rules: ["cppcoreguidelines-virtual-class-destructor", "cppcoreguidelines-explicit-virtual-functions", "modernize-use-override", "cppcoreguidelines-slicing"]
+  rules: ["cppcoreguidelines-explicit-virtual-functions", "cppcoreguidelines-slicing", "cppcoreguidelines-virtual-class-destructor", "hicpp-use-override", "modernize-use-override"]
 ---
 ## Rationale
 

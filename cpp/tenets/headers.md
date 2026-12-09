@@ -1,11 +1,11 @@
 ---
 id: "@mintswarm/tenets:cpp/headers"
-statement: "Headers are self-contained and guarded, include what they use, define nothing that isn't inline, and never put using namespace or an unnamed namespace at header scope."
+statement: "Every file includes what it uses and nothing it doesn't; headers are self-contained and guarded, have no include cycles, define nothing that isn't inline, and put no using-directive, global using-declaration or unnamed namespace at header scope."
 strength: "should"
 applies: { kind: ["code", "test"] }
 check:
   gate: "clang-tidy"
-  rules: ["misc-include-cleaner", "misc-definitions-in-headers", "google-global-names-in-headers", "google-build-namespaces"]
+  rules: ["google-build-namespaces", "google-global-names-in-headers", "misc-definitions-in-headers", "misc-include-cleaner"]
 ---
 ## Rationale
 
@@ -17,7 +17,7 @@ Covers [SF.2](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rs-in
 
 ## Compliant
 
-- ```cpp
+- ```cpp path=include/app/greet.hpp
   #pragma once
   #include <string>
   #include <string_view>
@@ -26,7 +26,7 @@ Covers [SF.2](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rs-in
 
 ## Contradicting
 
-- ```cpp
+- ```cpp path=include/app/counter.hpp
   using namespace std;
   int counter = 0;
   namespace { void helper() {} }

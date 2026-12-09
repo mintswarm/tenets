@@ -88,6 +88,7 @@ parameters:
 
 - `derive` is an ordered list of sources. Each one names a file, its format (`toml`, `yaml`, `json`, `ini`) and a key path. The first source that exists and has the key gives the value.
 - Statements, context lines, and gate commands and report paths may use `{{ name }}`. In a gate, the value is substituted as one shell-quoted word, so a gate can follow where the repository's build writes its output.
+- `description` says what the parameter is; `choices`, when given, lists the only values it may take, and a `when` condition may compare only with those.
 - `default` applies when no source has the value. For a tool setting it is the tool's own default, so the parameter reflects what the tool actually does.
 - A parameter without `derive` is one the repository records nowhere else. Its value is set in the repository's pack reference, or the `default` applies.
 - A repository that sets a value for a derivable parameter in its pack reference fails the pack check. The file is the single source.

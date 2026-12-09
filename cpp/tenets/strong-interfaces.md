@@ -13,7 +13,7 @@ A signature the compiler can check catches the mistakes reviews miss: swapped ar
 
 ## Implications
 
-Covers [I.1](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ri-explicit), [I.4](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ri-typed), [I.23](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ri-nargs), [I.24](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ri-unrelated) and [F.2](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-logical). Distinct quantities get distinct types; options get an `enum class` or a small options struct.
+Covers [I.1](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ri-explicit), [I.4](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ri-typed), [I.23](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ri-nargs), and [I.24](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ri-unrelated). Distinct quantities get distinct types; options get an `enum class` or a small options struct.
 
 ## Compliant
 

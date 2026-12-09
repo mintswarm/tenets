@@ -11,8 +11,8 @@ A named, local suppression says which check is wrong here and why; a blanket one
 ## Compliant
 
 - ```cpp
-  // The C API hands back a buffer it owns; we never free it.
-  auto* data = static_cast<char*>(c_api_buffer());  // NOLINT(cppcoreguidelines-owning-memory)
+  // The C API's callback context is the Session we registered.
+  auto* session = reinterpret_cast<Session*>(context);  // NOLINT(cppcoreguidelines-pro-type-reinterpret-cast)
   ```
 
 ## Contradicting

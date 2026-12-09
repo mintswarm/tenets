@@ -5,7 +5,7 @@ strength: "should"
 applies: { kind: ["design", "plan", "code", "test"] }
 check:
   gate: "clang-tidy"
-  rules: ["bugprone-dangling-handle", "bugprone-return-const-ref-from-parameter", "clang-diagnostic-return-stack-address", "clang-diagnostic-dangling"]
+  rules: ["bugprone-dangling-handle", "bugprone-return-const-ref-from-parameter", "clang-diagnostic-dangling", "clang-diagnostic-dangling-gsl", "clang-diagnostic-return-stack-address"]
 ---
 ## Rationale
 
@@ -13,7 +13,7 @@ A dangling reference compiles, often works in tests, and corrupts memory in prod
 
 ## Implications
 
-Covers [F.42](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-return-ptr), [F.43](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-dangle), [ES.65](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-deref) and [R.37](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-smartptrget). Views are parameters and short-lived locals; an object that needs the data owns a copy.
+Covers [F.43](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-dangle), [ES.65](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-deref) and [R.37](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-smartptrget). Views are parameters and short-lived locals; an object that needs the data owns a copy.
 
 ## Compliant
 

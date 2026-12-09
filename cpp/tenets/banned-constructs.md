@@ -1,15 +1,15 @@
 ---
 id: "@mintswarm/tenets:cpp/banned-constructs"
-statement: "No goto, no C-style variadic functions and no access to unions without a tag; use structured control flow, variadic templates and std::variant."
+statement: "No goto, no defining or calling C-style variadic functions, and no union member access; use structured control flow, variadic templates and std::variant."
 strength: "should"
 applies: { kind: ["code", "test"] }
 check:
   gate: "clang-tidy"
-  rules: ["cppcoreguidelines-avoid-goto", "cppcoreguidelines-pro-type-vararg", "cppcoreguidelines-pro-type-union-access"]
+  rules: ["cppcoreguidelines-avoid-goto", "cppcoreguidelines-pro-type-union-access", "cppcoreguidelines-pro-type-vararg"]
 ---
 ## Rationale
 
-Each of these bypasses what the type system and scoping give for free: `goto` skips destructors' guarantees of structure, varargs have no types, and a bare union lets the program read a member it never wrote.
+Each of these bypasses what the type system and scoping give for free: `goto` makes control flow unstructured, varargs have no types, and a union lets the program read a member it never wrote.
 
 ## Implications
 
@@ -17,7 +17,7 @@ Covers [ES.76](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-
 
 ## Exceptions
 
-Calling an existing C variadic API from inside a typed wrapper, with the suppression the repository's lint rules ask for.
+Calling an existing C variadic API from inside a typed wrapper, and the implementation of a tagged-union type, each with a named suppression (see narrow-lint-suppression).
 
 ## Compliant
 

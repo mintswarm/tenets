@@ -1,6 +1,6 @@
 ---
 id: "@mintswarm/tenets:cpp/clang-tidy-clean"
-statement: "clang-tidy is clean: the repository's .clang-tidy checks plus the checks this pack's tenets name, with no new warnings."
+statement: "clang-tidy is clean: no warnings from the repository's .clang-tidy checks or the checks this pack's tenets name."
 strength: "should"
 applies: { kind: ["code", "test"] }
 check: { gate: "clang-tidy" }
@@ -20,4 +20,4 @@ clang-tidy needs a compilation database: the build writes `compile_commands.json
 ## Contradicting
 
 - Warnings left in place because they don't fail the build.
-- A `.clang-tidy` that turns off a check this pack's tenets rely on, without a skip recorded in the repository's settings.
+- A NOLINT or a `.clang-tidy` change that hides a warning instead of fixing it.

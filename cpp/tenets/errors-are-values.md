@@ -6,7 +6,7 @@ applies: { kind: ["design", "plan", "code", "test"] }
 when: { exceptions: false }
 check:
   gate: "clang-tidy"
-  rules: ["bugprone-unused-return-value", "bugprone-exception-escape"]
+  rules: ["bugprone-unused-return-value"]
 ---
 ## Rationale
 
@@ -14,7 +14,7 @@ Where exceptions are disabled, the return value is the only channel for failure,
 
 ## Implications
 
-Covers [E.27](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#re-no-throw-codes), [E.28](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#re-no-throw) and [I.10](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ri-except). Applies where the build disables exceptions (the pack's `exceptions` parameter is `false`). Each layer uses one error type and converts at its boundary; a failure that can't be handled is reported and terminates deliberately.
+Covers [E.27](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#re-no-throw-codes), [E.28](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#re-no-throw) and [I.10](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ri-except). Applies where the build disables exceptions (the pack's `exceptions` parameter is `false`). Each layer uses one error type and converts at its boundary; a failure that can't be handled is reported and terminates deliberately. `std::expected` is C++23; before it, the codebase's equivalent. The unused-result check also covers results such as `std::remove`'s, which are not errors but are as wrong to drop.
 
 ## Compliant
 

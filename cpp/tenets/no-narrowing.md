@@ -5,7 +5,7 @@ strength: "should"
 applies: { kind: ["code", "test"] }
 check:
   gate: "clang-tidy"
-  rules: ["cppcoreguidelines-narrowing-conversions", "bugprone-narrowing-conversions"]
+  rules: ["bugprone-narrowing-conversions"]
 ---
 ## Rationale
 

@@ -5,7 +5,7 @@ strength: "should"
 applies: { kind: ["design", "plan", "code", "test"] }
 check:
   gate: "clang-tidy"
-  rules: ["modernize-make-unique", "modernize-make-shared"]
+  rules: ["modernize-make-shared", "modernize-make-unique"]
 ---
 ## Rationale
 
@@ -13,7 +13,7 @@ The pointer type is the documentation of ownership. `shared_ptr` everywhere hide
 
 ## Implications
 
-Covers [R.20](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-owner), [R.21](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-unique), [R.22](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-make_shared), [R.23](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-make_unique), [R.24](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-weak_ptr), [R.30](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-smartptrparam), [R.32](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-uniqueptrparam), [R.33](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-reseat), [R.34](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-sharedptrparam-owner), [R.36](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-sharedptrparam-const), [R.37](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-smartptrget), [F.7](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-smart), [F.26](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-unique_ptr) and [F.27](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-shared_ptr). A cycle of `shared_ptr` is broken with `weak_ptr`.
+Covers [R.20](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-owner), [R.21](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-unique), [R.22](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-make_shared), [R.23](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-make_unique), [R.24](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-weak_ptr), [R.30](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-smartptrparam), [R.32](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-uniqueptrparam), [R.33](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-reseat), [R.34](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-sharedptrparam-owner), [R.37](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rr-smartptrget), [F.7](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-smart), [F.26](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-unique_ptr) and [F.27](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rf-shared_ptr). A cycle of `shared_ptr` is broken with `weak_ptr`.
 
 ## Compliant
 

@@ -3,9 +3,10 @@ id: "@mintswarm/tenets:cpp/coroutines"
 statement: "Coroutines take parameters by value, are not lambdas with captures, and never suspend while holding a lock."
 strength: "should"
 applies: { kind: ["code", "test"] }
+when: { standard: { min: 20 } }
 check:
   gate: "clang-tidy"
-  rules: ["cppcoreguidelines-avoid-reference-coroutine-parameters", "cppcoreguidelines-avoid-capturing-lambda-coroutines", "cppcoreguidelines-no-suspend-with-lock"]
+  rules: ["cppcoreguidelines-avoid-capturing-lambda-coroutines", "cppcoreguidelines-avoid-reference-coroutine-parameters", "cppcoreguidelines-no-suspend-with-lock"]
 ---
 ## Rationale
 
